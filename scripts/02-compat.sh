@@ -92,6 +92,7 @@ got = {k: v[\"verdict\"] for k, v in json.load(sys.stdin)[\"files\"].items()}
 want = {\"a.ini\": \"MIXED\", \"a.env\": \"MIXED\", \"a.json\": \"PQ-ONLY\", \"a.bin\": \"PQ-ONLY\", \"ssh.yaml\": \"CLASSIC\"}
 print(got)
 sys.exit(0 if got == want else 1)'"
+case_ "sops 3.13.3 rotate --rm-age drops X25519 in one step" 0 -- sh -c "mkdir -p rm && cp mixed.sops.yaml rm/m.yaml && SOPS_AGE_KEY_FILE=pq.key '$B/sops-3.13.3' rotate -i --rm-age '$X' rm/m.yaml && python3 '$ROOT/scripts/01-inventory.py' rm --strict"
 case_ "sops 3.13.3 reads a key file with X25519 + PQ identities" 0 -- sh -c "SOPS_AGE_KEY_FILE=both.key '$B/sops-3.13.3' decrypt x.sops.yaml >/dev/null"
 case_ "sops 3.13.3 reads SOPS_AGE_KEY with both identities" 0 -- sh -c "SOPS_AGE_KEY=\"\$(cat both.key)\" '$B/sops-3.13.3' decrypt pq.sops.yaml >/dev/null"
 
