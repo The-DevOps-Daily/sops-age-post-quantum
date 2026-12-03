@@ -1,0 +1,4956 @@
+{
+ "stamp": "b2475524dc8f11cd",
+ "reps": 30,
+ "warmup": 3,
+ "host": {
+  "machine": "aarch64",
+  "kernel": "6.12.115+rpt-rpi-v8",
+  "cpu": "Raspberry Pi 4 Model B Rev 1.1",
+  "nproc": 4
+ },
+ "versions": {
+  "sops": "sops 3.13.3",
+  "age": "v1.4.0"
+ },
+ "fixture_bytes": 1114,
+ "sizes": [
+  {
+   "kind": "x25519",
+   "n": 1,
+   "file_bytes": 4638,
+   "sops_metadata_bytes": 973
+  },
+  {
+   "kind": "pq",
+   "n": 1,
+   "file_bytes": 8882,
+   "sops_metadata_bytes": 5217
+  },
+  {
+   "kind": "x25519",
+   "n": 5,
+   "file_bytes": 6918,
+   "sops_metadata_bytes": 3253
+  },
+  {
+   "kind": "pq",
+   "n": 5,
+   "file_bytes": 28138,
+   "sops_metadata_bytes": 24473
+  },
+  {
+   "kind": "x25519",
+   "n": 20,
+   "file_bytes": 15468,
+   "sops_metadata_bytes": 11803
+  },
+  {
+   "kind": "pq",
+   "n": 20,
+   "file_bytes": 100348,
+   "sops_metadata_bytes": 96683
+  },
+  {
+   "kind": "x25519",
+   "n": 50,
+   "file_bytes": 32568,
+   "sops_metadata_bytes": 28903
+  },
+  {
+   "kind": "pq",
+   "n": 50,
+   "file_bytes": 244768,
+   "sops_metadata_bytes": 241103
+  }
+ ],
+ "age_header": [
+  {
+   "kind": "x25519",
+   "n": 1,
+   "header_bytes": 168,
+   "file_bytes": 1314,
+   "armored_bytes": 1848
+  },
+  {
+   "kind": "pq",
+   "n": 1,
+   "header_bytes": 1627,
+   "file_bytes": 2773,
+   "armored_bytes": 3826
+  },
+  {
+   "kind": "x25519",
+   "n": 5,
+   "header_bytes": 560,
+   "file_bytes": 1706,
+   "armored_bytes": 2380
+  },
+  {
+   "kind": "pq",
+   "n": 5,
+   "header_bytes": 7855,
+   "file_bytes": 9001,
+   "armored_bytes": 12260
+  },
+  {
+   "kind": "x25519",
+   "n": 20,
+   "header_bytes": 2030,
+   "file_bytes": 3176,
+   "armored_bytes": 4371
+  },
+  {
+   "kind": "pq",
+   "n": 20,
+   "header_bytes": 31210,
+   "file_bytes": 32356,
+   "armored_bytes": 43887
+  },
+  {
+   "kind": "x25519",
+   "n": 50,
+   "header_bytes": 4970,
+   "file_bytes": 6116,
+   "armored_bytes": 8352
+  },
+  {
+   "kind": "pq",
+   "n": 50,
+   "header_bytes": 77920,
+   "file_bytes": 79066,
+   "armored_bytes": 107140
+  }
+ ],
+ "samples": [
+  {
+   "kind": "x25519",
+   "n": 1,
+   "op": "encrypt",
+   "rep": 0,
+   "ms": 65.6
+  },
+  {
+   "kind": "x25519",
+   "n": 1,
+   "op": "decrypt-first",
+   "rep": 0,
+   "ms": 60.76
+  },
+  {
+   "kind": "pq",
+   "n": 1,
+   "op": "encrypt",
+   "rep": 0,
+   "ms": 59.24
+  },
+  {
+   "kind": "pq",
+   "n": 1,
+   "op": "decrypt-first",
+   "rep": 0,
+   "ms": 54.39
+  },
+  {
+   "kind": "x25519",
+   "n": 5,
+   "op": "encrypt",
+   "rep": 0,
+   "ms": 64.68
+  },
+  {
+   "kind": "x25519",
+   "n": 5,
+   "op": "decrypt-first",
+   "rep": 0,
+   "ms": 57.45
+  },
+  {
+   "kind": "x25519",
+   "n": 5,
+   "op": "decrypt-last",
+   "rep": 0,
+   "ms": 60.95
+  },
+  {
+   "kind": "pq",
+   "n": 5,
+   "op": "encrypt",
+   "rep": 0,
+   "ms": 73.64
+  },
+  {
+   "kind": "pq",
+   "n": 5,
+   "op": "decrypt-first",
+   "rep": 0,
+   "ms": 55.93
+  },
+  {
+   "kind": "pq",
+   "n": 5,
+   "op": "decrypt-last",
+   "rep": 0,
+   "ms": 63.34
+  },
+  {
+   "kind": "x25519",
+   "n": 20,
+   "op": "encrypt",
+   "rep": 0,
+   "ms": 98.39
+  },
+  {
+   "kind": "x25519",
+   "n": 20,
+   "op": "decrypt-first",
+   "rep": 0,
+   "ms": 55.4
+  },
+  {
+   "kind": "x25519",
+   "n": 20,
+   "op": "decrypt-last",
+   "rep": 0,
+   "ms": 86.37
+  },
+  {
+   "kind": "pq",
+   "n": 20,
+   "op": "encrypt",
+   "rep": 0,
+   "ms": 123.08
+  },
+  {
+   "kind": "pq",
+   "n": 20,
+   "op": "decrypt-first",
+   "rep": 0,
+   "ms": 66.82
+  },
+  {
+   "kind": "pq",
+   "n": 20,
+   "op": "decrypt-last",
+   "rep": 0,
+   "ms": 171.52
+  },
+  {
+   "kind": "x25519",
+   "n": 50,
+   "op": "encrypt",
+   "rep": 0,
+   "ms": 149.49
+  },
+  {
+   "kind": "x25519",
+   "n": 50,
+   "op": "decrypt-first",
+   "rep": 0,
+   "ms": 63.38
+  },
+  {
+   "kind": "x25519",
+   "n": 50,
+   "op": "decrypt-last",
+   "rep": 0,
+   "ms": 150.65
+  },
+  {
+   "kind": "pq",
+   "n": 50,
+   "op": "encrypt",
+   "rep": 0,
+   "ms": 223.28
+  },
+  {
+   "kind": "pq",
+   "n": 50,
+   "op": "decrypt-first",
+   "rep": 0,
+   "ms": 84.91
+  },
+  {
+   "kind": "pq",
+   "n": 50,
+   "op": "decrypt-last",
+   "rep": 0,
+   "ms": 165.55
+  },
+  {
+   "kind": "none",
+   "n": 0,
+   "op": "sops --version",
+   "rep": 0,
+   "ms": 45.86
+  },
+  {
+   "kind": "x25519",
+   "n": 1,
+   "op": "encrypt",
+   "rep": 1,
+   "ms": 65.41
+  },
+  {
+   "kind": "x25519",
+   "n": 1,
+   "op": "decrypt-first",
+   "rep": 1,
+   "ms": 61.46
+  },
+  {
+   "kind": "pq",
+   "n": 1,
+   "op": "encrypt",
+   "rep": 1,
+   "ms": 63.02
+  },
+  {
+   "kind": "pq",
+   "n": 1,
+   "op": "decrypt-first",
+   "rep": 1,
+   "ms": 54.21
+  },
+  {
+   "kind": "x25519",
+   "n": 5,
+   "op": "encrypt",
+   "rep": 1,
+   "ms": 65.11
+  },
+  {
+   "kind": "x25519",
+   "n": 5,
+   "op": "decrypt-first",
+   "rep": 1,
+   "ms": 53.69
+  },
+  {
+   "kind": "x25519",
+   "n": 5,
+   "op": "decrypt-last",
+   "rep": 1,
+   "ms": 65.28
+  },
+  {
+   "kind": "pq",
+   "n": 5,
+   "op": "encrypt",
+   "rep": 1,
+   "ms": 74.38
+  },
+  {
+   "kind": "pq",
+   "n": 5,
+   "op": "decrypt-first",
+   "rep": 1,
+   "ms": 56.85
+  },
+  {
+   "kind": "pq",
+   "n": 5,
+   "op": "decrypt-last",
+   "rep": 1,
+   "ms": 65.46
+  },
+  {
+   "kind": "x25519",
+   "n": 20,
+   "op": "encrypt",
+   "rep": 1,
+   "ms": 94.81
+  },
+  {
+   "kind": "x25519",
+   "n": 20,
+   "op": "decrypt-first",
+   "rep": 1,
+   "ms": 55.07
+  },
+  {
+   "kind": "x25519",
+   "n": 20,
+   "op": "decrypt-last",
+   "rep": 1,
+   "ms": 90.5
+  },
+  {
+   "kind": "pq",
+   "n": 20,
+   "op": "encrypt",
+   "rep": 1,
+   "ms": 125.18
+  },
+  {
+   "kind": "pq",
+   "n": 20,
+   "op": "decrypt-first",
+   "rep": 1,
+   "ms": 68.57
+  },
+  {
+   "kind": "pq",
+   "n": 20,
+   "op": "decrypt-last",
+   "rep": 1,
+   "ms": 100.45
+  },
+  {
+   "kind": "x25519",
+   "n": 50,
+   "op": "encrypt",
+   "rep": 1,
+   "ms": 150.38
+  },
+  {
+   "kind": "x25519",
+   "n": 50,
+   "op": "decrypt-first",
+   "rep": 1,
+   "ms": 61.32
+  },
+  {
+   "kind": "x25519",
+   "n": 50,
+   "op": "decrypt-last",
+   "rep": 1,
+   "ms": 146.41
+  },
+  {
+   "kind": "pq",
+   "n": 50,
+   "op": "encrypt",
+   "rep": 1,
+   "ms": 221.07
+  },
+  {
+   "kind": "pq",
+   "n": 50,
+   "op": "decrypt-first",
+   "rep": 1,
+   "ms": 87.38
+  },
+  {
+   "kind": "pq",
+   "n": 50,
+   "op": "decrypt-last",
+   "rep": 1,
+   "ms": 172.23
+  },
+  {
+   "kind": "none",
+   "n": 0,
+   "op": "sops --version",
+   "rep": 1,
+   "ms": 40.17
+  },
+  {
+   "kind": "x25519",
+   "n": 1,
+   "op": "encrypt",
+   "rep": 2,
+   "ms": 60.16
+  },
+  {
+   "kind": "x25519",
+   "n": 1,
+   "op": "decrypt-first",
+   "rep": 2,
+   "ms": 52.54
+  },
+  {
+   "kind": "pq",
+   "n": 1,
+   "op": "encrypt",
+   "rep": 2,
+   "ms": 61.53
+  },
+  {
+   "kind": "pq",
+   "n": 1,
+   "op": "decrypt-first",
+   "rep": 2,
+   "ms": 52.47
+  },
+  {
+   "kind": "x25519",
+   "n": 5,
+   "op": "encrypt",
+   "rep": 2,
+   "ms": 67.56
+  },
+  {
+   "kind": "x25519",
+   "n": 5,
+   "op": "decrypt-first",
+   "rep": 2,
+   "ms": 53.25
+  },
+  {
+   "kind": "x25519",
+   "n": 5,
+   "op": "decrypt-last",
+   "rep": 2,
+   "ms": 61.21
+  },
+  {
+   "kind": "pq",
+   "n": 5,
+   "op": "encrypt",
+   "rep": 2,
+   "ms": 73.87
+  },
+  {
+   "kind": "pq",
+   "n": 5,
+   "op": "decrypt-first",
+   "rep": 2,
+   "ms": 57.22
+  },
+  {
+   "kind": "pq",
+   "n": 5,
+   "op": "decrypt-last",
+   "rep": 2,
+   "ms": 65.49
+  },
+  {
+   "kind": "x25519",
+   "n": 20,
+   "op": "encrypt",
+   "rep": 2,
+   "ms": 94.75
+  },
+  {
+   "kind": "x25519",
+   "n": 20,
+   "op": "decrypt-first",
+   "rep": 2,
+   "ms": 54.92
+  },
+  {
+   "kind": "x25519",
+   "n": 20,
+   "op": "decrypt-last",
+   "rep": 2,
+   "ms": 89.7
+  },
+  {
+   "kind": "pq",
+   "n": 20,
+   "op": "encrypt",
+   "rep": 2,
+   "ms": 123.29
+  },
+  {
+   "kind": "pq",
+   "n": 20,
+   "op": "decrypt-first",
+   "rep": 2,
+   "ms": 69.22
+  },
+  {
+   "kind": "pq",
+   "n": 20,
+   "op": "decrypt-last",
+   "rep": 2,
+   "ms": 103.49
+  },
+  {
+   "kind": "x25519",
+   "n": 50,
+   "op": "encrypt",
+   "rep": 2,
+   "ms": 150.32
+  },
+  {
+   "kind": "x25519",
+   "n": 50,
+   "op": "decrypt-first",
+   "rep": 2,
+   "ms": 59.75
+  },
+  {
+   "kind": "x25519",
+   "n": 50,
+   "op": "decrypt-last",
+   "rep": 2,
+   "ms": 139.65
+  },
+  {
+   "kind": "pq",
+   "n": 50,
+   "op": "encrypt",
+   "rep": 2,
+   "ms": 227.87
+  },
+  {
+   "kind": "pq",
+   "n": 50,
+   "op": "decrypt-first",
+   "rep": 2,
+   "ms": 88.02
+  },
+  {
+   "kind": "pq",
+   "n": 50,
+   "op": "decrypt-last",
+   "rep": 2,
+   "ms": 168.91
+  },
+  {
+   "kind": "none",
+   "n": 0,
+   "op": "sops --version",
+   "rep": 2,
+   "ms": 49.51
+  },
+  {
+   "kind": "x25519",
+   "n": 1,
+   "op": "encrypt",
+   "rep": 3,
+   "ms": 100.58
+  },
+  {
+   "kind": "x25519",
+   "n": 1,
+   "op": "decrypt-first",
+   "rep": 3,
+   "ms": 72.37
+  },
+  {
+   "kind": "pq",
+   "n": 1,
+   "op": "encrypt",
+   "rep": 3,
+   "ms": 58.91
+  },
+  {
+   "kind": "pq",
+   "n": 1,
+   "op": "decrypt-first",
+   "rep": 3,
+   "ms": 53.41
+  },
+  {
+   "kind": "x25519",
+   "n": 5,
+   "op": "encrypt",
+   "rep": 3,
+   "ms": 65.8
+  },
+  {
+   "kind": "x25519",
+   "n": 5,
+   "op": "decrypt-first",
+   "rep": 3,
+   "ms": 53.56
+  },
+  {
+   "kind": "x25519",
+   "n": 5,
+   "op": "decrypt-last",
+   "rep": 3,
+   "ms": 60.57
+  },
+  {
+   "kind": "pq",
+   "n": 5,
+   "op": "encrypt",
+   "rep": 3,
+   "ms": 72.37
+  },
+  {
+   "kind": "pq",
+   "n": 5,
+   "op": "decrypt-first",
+   "rep": 3,
+   "ms": 55.97
+  },
+  {
+   "kind": "pq",
+   "n": 5,
+   "op": "decrypt-last",
+   "rep": 3,
+   "ms": 63.06
+  },
+  {
+   "kind": "x25519",
+   "n": 20,
+   "op": "encrypt",
+   "rep": 3,
+   "ms": 97.54
+  },
+  {
+   "kind": "x25519",
+   "n": 20,
+   "op": "decrypt-first",
+   "rep": 3,
+   "ms": 55.12
+  },
+  {
+   "kind": "x25519",
+   "n": 20,
+   "op": "decrypt-last",
+   "rep": 3,
+   "ms": 88.62
+  },
+  {
+   "kind": "pq",
+   "n": 20,
+   "op": "encrypt",
+   "rep": 3,
+   "ms": 127.44
+  },
+  {
+   "kind": "pq",
+   "n": 20,
+   "op": "decrypt-first",
+   "rep": 3,
+   "ms": 65.89
+  },
+  {
+   "kind": "pq",
+   "n": 20,
+   "op": "decrypt-last",
+   "rep": 3,
+   "ms": 101.2
+  },
+  {
+   "kind": "x25519",
+   "n": 50,
+   "op": "encrypt",
+   "rep": 3,
+   "ms": 151.57
+  },
+  {
+   "kind": "x25519",
+   "n": 50,
+   "op": "decrypt-first",
+   "rep": 3,
+   "ms": 60.13
+  },
+  {
+   "kind": "x25519",
+   "n": 50,
+   "op": "decrypt-last",
+   "rep": 3,
+   "ms": 138.26
+  },
+  {
+   "kind": "pq",
+   "n": 50,
+   "op": "encrypt",
+   "rep": 3,
+   "ms": 221.5
+  },
+  {
+   "kind": "pq",
+   "n": 50,
+   "op": "decrypt-first",
+   "rep": 3,
+   "ms": 86.18
+  },
+  {
+   "kind": "pq",
+   "n": 50,
+   "op": "decrypt-last",
+   "rep": 3,
+   "ms": 172.52
+  },
+  {
+   "kind": "none",
+   "n": 0,
+   "op": "sops --version",
+   "rep": 3,
+   "ms": 40.06
+  },
+  {
+   "kind": "x25519",
+   "n": 1,
+   "op": "encrypt",
+   "rep": 4,
+   "ms": 57.01
+  },
+  {
+   "kind": "x25519",
+   "n": 1,
+   "op": "decrypt-first",
+   "rep": 4,
+   "ms": 53.1
+  },
+  {
+   "kind": "pq",
+   "n": 1,
+   "op": "encrypt",
+   "rep": 4,
+   "ms": 60.88
+  },
+  {
+   "kind": "pq",
+   "n": 1,
+   "op": "decrypt-first",
+   "rep": 4,
+   "ms": 60.43
+  },
+  {
+   "kind": "x25519",
+   "n": 5,
+   "op": "encrypt",
+   "rep": 4,
+   "ms": 77.54
+  },
+  {
+   "kind": "x25519",
+   "n": 5,
+   "op": "decrypt-first",
+   "rep": 4,
+   "ms": 64.87
+  },
+  {
+   "kind": "x25519",
+   "n": 5,
+   "op": "decrypt-last",
+   "rep": 4,
+   "ms": 71.51
+  },
+  {
+   "kind": "pq",
+   "n": 5,
+   "op": "encrypt",
+   "rep": 4,
+   "ms": 85.92
+  },
+  {
+   "kind": "pq",
+   "n": 5,
+   "op": "decrypt-first",
+   "rep": 4,
+   "ms": 66.37
+  },
+  {
+   "kind": "pq",
+   "n": 5,
+   "op": "decrypt-last",
+   "rep": 4,
+   "ms": 74.83
+  },
+  {
+   "kind": "x25519",
+   "n": 20,
+   "op": "encrypt",
+   "rep": 4,
+   "ms": 133.39
+  },
+  {
+   "kind": "x25519",
+   "n": 20,
+   "op": "decrypt-first",
+   "rep": 4,
+   "ms": 65.1
+  },
+  {
+   "kind": "x25519",
+   "n": 20,
+   "op": "decrypt-last",
+   "rep": 4,
+   "ms": 85.6
+  },
+  {
+   "kind": "pq",
+   "n": 20,
+   "op": "encrypt",
+   "rep": 4,
+   "ms": 133.11
+  },
+  {
+   "kind": "pq",
+   "n": 20,
+   "op": "decrypt-first",
+   "rep": 4,
+   "ms": 80.46
+  },
+  {
+   "kind": "pq",
+   "n": 20,
+   "op": "decrypt-last",
+   "rep": 4,
+   "ms": 131.06
+  },
+  {
+   "kind": "x25519",
+   "n": 50,
+   "op": "encrypt",
+   "rep": 4,
+   "ms": 170.76
+  },
+  {
+   "kind": "x25519",
+   "n": 50,
+   "op": "decrypt-first",
+   "rep": 4,
+   "ms": 58.28
+  },
+  {
+   "kind": "x25519",
+   "n": 50,
+   "op": "decrypt-last",
+   "rep": 4,
+   "ms": 144.95
+  },
+  {
+   "kind": "pq",
+   "n": 50,
+   "op": "encrypt",
+   "rep": 4,
+   "ms": 220.57
+  },
+  {
+   "kind": "pq",
+   "n": 50,
+   "op": "decrypt-first",
+   "rep": 4,
+   "ms": 85.09
+  },
+  {
+   "kind": "pq",
+   "n": 50,
+   "op": "decrypt-last",
+   "rep": 4,
+   "ms": 170.29
+  },
+  {
+   "kind": "none",
+   "n": 0,
+   "op": "sops --version",
+   "rep": 4,
+   "ms": 49.33
+  },
+  {
+   "kind": "x25519",
+   "n": 1,
+   "op": "encrypt",
+   "rep": 5,
+   "ms": 61.63
+  },
+  {
+   "kind": "x25519",
+   "n": 1,
+   "op": "decrypt-first",
+   "rep": 5,
+   "ms": 53.33
+  },
+  {
+   "kind": "pq",
+   "n": 1,
+   "op": "encrypt",
+   "rep": 5,
+   "ms": 63.73
+  },
+  {
+   "kind": "pq",
+   "n": 1,
+   "op": "decrypt-first",
+   "rep": 5,
+   "ms": 56.68
+  },
+  {
+   "kind": "x25519",
+   "n": 5,
+   "op": "encrypt",
+   "rep": 5,
+   "ms": 67.97
+  },
+  {
+   "kind": "x25519",
+   "n": 5,
+   "op": "decrypt-first",
+   "rep": 5,
+   "ms": 53.41
+  },
+  {
+   "kind": "x25519",
+   "n": 5,
+   "op": "decrypt-last",
+   "rep": 5,
+   "ms": 65.06
+  },
+  {
+   "kind": "pq",
+   "n": 5,
+   "op": "encrypt",
+   "rep": 5,
+   "ms": 87.21
+  },
+  {
+   "kind": "pq",
+   "n": 5,
+   "op": "decrypt-first",
+   "rep": 5,
+   "ms": 66.61
+  },
+  {
+   "kind": "pq",
+   "n": 5,
+   "op": "decrypt-last",
+   "rep": 5,
+   "ms": 81.57
+  },
+  {
+   "kind": "x25519",
+   "n": 20,
+   "op": "encrypt",
+   "rep": 5,
+   "ms": 175.17
+  },
+  {
+   "kind": "x25519",
+   "n": 20,
+   "op": "decrypt-first",
+   "rep": 5,
+   "ms": 60.18
+  },
+  {
+   "kind": "x25519",
+   "n": 20,
+   "op": "decrypt-last",
+   "rep": 5,
+   "ms": 107.36
+  },
+  {
+   "kind": "pq",
+   "n": 20,
+   "op": "encrypt",
+   "rep": 5,
+   "ms": 199.6
+  },
+  {
+   "kind": "pq",
+   "n": 20,
+   "op": "decrypt-first",
+   "rep": 5,
+   "ms": 131.04
+  },
+  {
+   "kind": "pq",
+   "n": 20,
+   "op": "decrypt-last",
+   "rep": 5,
+   "ms": 169.33
+  },
+  {
+   "kind": "x25519",
+   "n": 50,
+   "op": "encrypt",
+   "rep": 5,
+   "ms": 258.1
+  },
+  {
+   "kind": "x25519",
+   "n": 50,
+   "op": "decrypt-first",
+   "rep": 5,
+   "ms": 71.66
+  },
+  {
+   "kind": "x25519",
+   "n": 50,
+   "op": "decrypt-last",
+   "rep": 5,
+   "ms": 139.38
+  },
+  {
+   "kind": "pq",
+   "n": 50,
+   "op": "encrypt",
+   "rep": 5,
+   "ms": 219.97
+  },
+  {
+   "kind": "pq",
+   "n": 50,
+   "op": "decrypt-first",
+   "rep": 5,
+   "ms": 87.97
+  },
+  {
+   "kind": "pq",
+   "n": 50,
+   "op": "decrypt-last",
+   "rep": 5,
+   "ms": 170.97
+  },
+  {
+   "kind": "none",
+   "n": 0,
+   "op": "sops --version",
+   "rep": 5,
+   "ms": 38.25
+  },
+  {
+   "kind": "x25519",
+   "n": 1,
+   "op": "encrypt",
+   "rep": 6,
+   "ms": 63.64
+  },
+  {
+   "kind": "x25519",
+   "n": 1,
+   "op": "decrypt-first",
+   "rep": 6,
+   "ms": 54.2
+  },
+  {
+   "kind": "pq",
+   "n": 1,
+   "op": "encrypt",
+   "rep": 6,
+   "ms": 59.14
+  },
+  {
+   "kind": "pq",
+   "n": 1,
+   "op": "decrypt-first",
+   "rep": 6,
+   "ms": 56.17
+  },
+  {
+   "kind": "x25519",
+   "n": 5,
+   "op": "encrypt",
+   "rep": 6,
+   "ms": 65.71
+  },
+  {
+   "kind": "x25519",
+   "n": 5,
+   "op": "decrypt-first",
+   "rep": 6,
+   "ms": 58.89
+  },
+  {
+   "kind": "x25519",
+   "n": 5,
+   "op": "decrypt-last",
+   "rep": 6,
+   "ms": 73.64
+  },
+  {
+   "kind": "pq",
+   "n": 5,
+   "op": "encrypt",
+   "rep": 6,
+   "ms": 76.16
+  },
+  {
+   "kind": "pq",
+   "n": 5,
+   "op": "decrypt-first",
+   "rep": 6,
+   "ms": 55.39
+  },
+  {
+   "kind": "pq",
+   "n": 5,
+   "op": "decrypt-last",
+   "rep": 6,
+   "ms": 65.16
+  },
+  {
+   "kind": "x25519",
+   "n": 20,
+   "op": "encrypt",
+   "rep": 6,
+   "ms": 94.53
+  },
+  {
+   "kind": "x25519",
+   "n": 20,
+   "op": "decrypt-first",
+   "rep": 6,
+   "ms": 59.41
+  },
+  {
+   "kind": "x25519",
+   "n": 20,
+   "op": "decrypt-last",
+   "rep": 6,
+   "ms": 87.59
+  },
+  {
+   "kind": "pq",
+   "n": 20,
+   "op": "encrypt",
+   "rep": 6,
+   "ms": 125.88
+  },
+  {
+   "kind": "pq",
+   "n": 20,
+   "op": "decrypt-first",
+   "rep": 6,
+   "ms": 68.21
+  },
+  {
+   "kind": "pq",
+   "n": 20,
+   "op": "decrypt-last",
+   "rep": 6,
+   "ms": 101.77
+  },
+  {
+   "kind": "x25519",
+   "n": 50,
+   "op": "encrypt",
+   "rep": 6,
+   "ms": 152.75
+  },
+  {
+   "kind": "x25519",
+   "n": 50,
+   "op": "decrypt-first",
+   "rep": 6,
+   "ms": 74.13
+  },
+  {
+   "kind": "x25519",
+   "n": 50,
+   "op": "decrypt-last",
+   "rep": 6,
+   "ms": 157.76
+  },
+  {
+   "kind": "pq",
+   "n": 50,
+   "op": "encrypt",
+   "rep": 6,
+   "ms": 312.46
+  },
+  {
+   "kind": "pq",
+   "n": 50,
+   "op": "decrypt-first",
+   "rep": 6,
+   "ms": 186.24
+  },
+  {
+   "kind": "pq",
+   "n": 50,
+   "op": "decrypt-last",
+   "rep": 6,
+   "ms": 254.09
+  },
+  {
+   "kind": "none",
+   "n": 0,
+   "op": "sops --version",
+   "rep": 6,
+   "ms": 69.03
+  },
+  {
+   "kind": "x25519",
+   "n": 1,
+   "op": "encrypt",
+   "rep": 7,
+   "ms": 114.1
+  },
+  {
+   "kind": "x25519",
+   "n": 1,
+   "op": "decrypt-first",
+   "rep": 7,
+   "ms": 61.72
+  },
+  {
+   "kind": "pq",
+   "n": 1,
+   "op": "encrypt",
+   "rep": 7,
+   "ms": 59.22
+  },
+  {
+   "kind": "pq",
+   "n": 1,
+   "op": "decrypt-first",
+   "rep": 7,
+   "ms": 53.15
+  },
+  {
+   "kind": "x25519",
+   "n": 5,
+   "op": "encrypt",
+   "rep": 7,
+   "ms": 66.07
+  },
+  {
+   "kind": "x25519",
+   "n": 5,
+   "op": "decrypt-first",
+   "rep": 7,
+   "ms": 53.9
+  },
+  {
+   "kind": "x25519",
+   "n": 5,
+   "op": "decrypt-last",
+   "rep": 7,
+   "ms": 68.03
+  },
+  {
+   "kind": "pq",
+   "n": 5,
+   "op": "encrypt",
+   "rep": 7,
+   "ms": 78.18
+  },
+  {
+   "kind": "pq",
+   "n": 5,
+   "op": "decrypt-first",
+   "rep": 7,
+   "ms": 55.67
+  },
+  {
+   "kind": "pq",
+   "n": 5,
+   "op": "decrypt-last",
+   "rep": 7,
+   "ms": 69.57
+  },
+  {
+   "kind": "x25519",
+   "n": 20,
+   "op": "encrypt",
+   "rep": 7,
+   "ms": 94.67
+  },
+  {
+   "kind": "x25519",
+   "n": 20,
+   "op": "decrypt-first",
+   "rep": 7,
+   "ms": 54.83
+  },
+  {
+   "kind": "x25519",
+   "n": 20,
+   "op": "decrypt-last",
+   "rep": 7,
+   "ms": 87.96
+  },
+  {
+   "kind": "pq",
+   "n": 20,
+   "op": "encrypt",
+   "rep": 7,
+   "ms": 166.91
+  },
+  {
+   "kind": "pq",
+   "n": 20,
+   "op": "decrypt-first",
+   "rep": 7,
+   "ms": 66.99
+  },
+  {
+   "kind": "pq",
+   "n": 20,
+   "op": "decrypt-last",
+   "rep": 7,
+   "ms": 98.71
+  },
+  {
+   "kind": "x25519",
+   "n": 50,
+   "op": "encrypt",
+   "rep": 7,
+   "ms": 153.19
+  },
+  {
+   "kind": "x25519",
+   "n": 50,
+   "op": "decrypt-first",
+   "rep": 7,
+   "ms": 59.89
+  },
+  {
+   "kind": "x25519",
+   "n": 50,
+   "op": "decrypt-last",
+   "rep": 7,
+   "ms": 140.54
+  },
+  {
+   "kind": "pq",
+   "n": 50,
+   "op": "encrypt",
+   "rep": 7,
+   "ms": 228.04
+  },
+  {
+   "kind": "pq",
+   "n": 50,
+   "op": "decrypt-first",
+   "rep": 7,
+   "ms": 95.67
+  },
+  {
+   "kind": "pq",
+   "n": 50,
+   "op": "decrypt-last",
+   "rep": 7,
+   "ms": 199.55
+  },
+  {
+   "kind": "none",
+   "n": 0,
+   "op": "sops --version",
+   "rep": 7,
+   "ms": 49.38
+  },
+  {
+   "kind": "x25519",
+   "n": 1,
+   "op": "encrypt",
+   "rep": 8,
+   "ms": 64.3
+  },
+  {
+   "kind": "x25519",
+   "n": 1,
+   "op": "decrypt-first",
+   "rep": 8,
+   "ms": 64.67
+  },
+  {
+   "kind": "pq",
+   "n": 1,
+   "op": "encrypt",
+   "rep": 8,
+   "ms": 69.54
+  },
+  {
+   "kind": "pq",
+   "n": 1,
+   "op": "decrypt-first",
+   "rep": 8,
+   "ms": 58.98
+  },
+  {
+   "kind": "x25519",
+   "n": 5,
+   "op": "encrypt",
+   "rep": 8,
+   "ms": 66.01
+  },
+  {
+   "kind": "x25519",
+   "n": 5,
+   "op": "decrypt-first",
+   "rep": 8,
+   "ms": 54.2
+  },
+  {
+   "kind": "x25519",
+   "n": 5,
+   "op": "decrypt-last",
+   "rep": 8,
+   "ms": 59.9
+  },
+  {
+   "kind": "pq",
+   "n": 5,
+   "op": "encrypt",
+   "rep": 8,
+   "ms": 76.46
+  },
+  {
+   "kind": "pq",
+   "n": 5,
+   "op": "decrypt-first",
+   "rep": 8,
+   "ms": 56.82
+  },
+  {
+   "kind": "pq",
+   "n": 5,
+   "op": "decrypt-last",
+   "rep": 8,
+   "ms": 67.52
+  },
+  {
+   "kind": "x25519",
+   "n": 20,
+   "op": "encrypt",
+   "rep": 8,
+   "ms": 95.44
+  },
+  {
+   "kind": "x25519",
+   "n": 20,
+   "op": "decrypt-first",
+   "rep": 8,
+   "ms": 53.93
+  },
+  {
+   "kind": "x25519",
+   "n": 20,
+   "op": "decrypt-last",
+   "rep": 8,
+   "ms": 88.79
+  },
+  {
+   "kind": "pq",
+   "n": 20,
+   "op": "encrypt",
+   "rep": 8,
+   "ms": 128.19
+  },
+  {
+   "kind": "pq",
+   "n": 20,
+   "op": "decrypt-first",
+   "rep": 8,
+   "ms": 66.99
+  },
+  {
+   "kind": "pq",
+   "n": 20,
+   "op": "decrypt-last",
+   "rep": 8,
+   "ms": 99.3
+  },
+  {
+   "kind": "x25519",
+   "n": 50,
+   "op": "encrypt",
+   "rep": 8,
+   "ms": 152.02
+  },
+  {
+   "kind": "x25519",
+   "n": 50,
+   "op": "decrypt-first",
+   "rep": 8,
+   "ms": 57.56
+  },
+  {
+   "kind": "x25519",
+   "n": 50,
+   "op": "decrypt-last",
+   "rep": 8,
+   "ms": 141.1
+  },
+  {
+   "kind": "pq",
+   "n": 50,
+   "op": "encrypt",
+   "rep": 8,
+   "ms": 219.97
+  },
+  {
+   "kind": "pq",
+   "n": 50,
+   "op": "decrypt-first",
+   "rep": 8,
+   "ms": 89.2
+  },
+  {
+   "kind": "pq",
+   "n": 50,
+   "op": "decrypt-last",
+   "rep": 8,
+   "ms": 166.44
+  },
+  {
+   "kind": "none",
+   "n": 0,
+   "op": "sops --version",
+   "rep": 8,
+   "ms": 41.54
+  },
+  {
+   "kind": "x25519",
+   "n": 1,
+   "op": "encrypt",
+   "rep": 9,
+   "ms": 60.12
+  },
+  {
+   "kind": "x25519",
+   "n": 1,
+   "op": "decrypt-first",
+   "rep": 9,
+   "ms": 53.07
+  },
+  {
+   "kind": "pq",
+   "n": 1,
+   "op": "encrypt",
+   "rep": 9,
+   "ms": 60.57
+  },
+  {
+   "kind": "pq",
+   "n": 1,
+   "op": "decrypt-first",
+   "rep": 9,
+   "ms": 54.65
+  },
+  {
+   "kind": "x25519",
+   "n": 5,
+   "op": "encrypt",
+   "rep": 9,
+   "ms": 72.37
+  },
+  {
+   "kind": "x25519",
+   "n": 5,
+   "op": "decrypt-first",
+   "rep": 9,
+   "ms": 57.83
+  },
+  {
+   "kind": "x25519",
+   "n": 5,
+   "op": "decrypt-last",
+   "rep": 9,
+   "ms": 62.18
+  },
+  {
+   "kind": "pq",
+   "n": 5,
+   "op": "encrypt",
+   "rep": 9,
+   "ms": 75.94
+  },
+  {
+   "kind": "pq",
+   "n": 5,
+   "op": "decrypt-first",
+   "rep": 9,
+   "ms": 58.8
+  },
+  {
+   "kind": "pq",
+   "n": 5,
+   "op": "decrypt-last",
+   "rep": 9,
+   "ms": 63.18
+  },
+  {
+   "kind": "x25519",
+   "n": 20,
+   "op": "encrypt",
+   "rep": 9,
+   "ms": 98.61
+  },
+  {
+   "kind": "x25519",
+   "n": 20,
+   "op": "decrypt-first",
+   "rep": 9,
+   "ms": 56.83
+  },
+  {
+   "kind": "x25519",
+   "n": 20,
+   "op": "decrypt-last",
+   "rep": 9,
+   "ms": 86.41
+  },
+  {
+   "kind": "pq",
+   "n": 20,
+   "op": "encrypt",
+   "rep": 9,
+   "ms": 127.76
+  },
+  {
+   "kind": "pq",
+   "n": 20,
+   "op": "decrypt-first",
+   "rep": 9,
+   "ms": 74.81
+  },
+  {
+   "kind": "pq",
+   "n": 20,
+   "op": "decrypt-last",
+   "rep": 9,
+   "ms": 99.48
+  },
+  {
+   "kind": "x25519",
+   "n": 50,
+   "op": "encrypt",
+   "rep": 9,
+   "ms": 155.21
+  },
+  {
+   "kind": "x25519",
+   "n": 50,
+   "op": "decrypt-first",
+   "rep": 9,
+   "ms": 57.76
+  },
+  {
+   "kind": "x25519",
+   "n": 50,
+   "op": "decrypt-last",
+   "rep": 9,
+   "ms": 146.48
+  },
+  {
+   "kind": "pq",
+   "n": 50,
+   "op": "encrypt",
+   "rep": 9,
+   "ms": 262.6
+  },
+  {
+   "kind": "pq",
+   "n": 50,
+   "op": "decrypt-first",
+   "rep": 9,
+   "ms": 123.8
+  },
+  {
+   "kind": "pq",
+   "n": 50,
+   "op": "decrypt-last",
+   "rep": 9,
+   "ms": 168.14
+  },
+  {
+   "kind": "none",
+   "n": 0,
+   "op": "sops --version",
+   "rep": 9,
+   "ms": 38.63
+  },
+  {
+   "kind": "x25519",
+   "n": 1,
+   "op": "encrypt",
+   "rep": 10,
+   "ms": 59.01
+  },
+  {
+   "kind": "x25519",
+   "n": 1,
+   "op": "decrypt-first",
+   "rep": 10,
+   "ms": 54.12
+  },
+  {
+   "kind": "pq",
+   "n": 1,
+   "op": "encrypt",
+   "rep": 10,
+   "ms": 62.79
+  },
+  {
+   "kind": "pq",
+   "n": 1,
+   "op": "decrypt-first",
+   "rep": 10,
+   "ms": 54.73
+  },
+  {
+   "kind": "x25519",
+   "n": 5,
+   "op": "encrypt",
+   "rep": 10,
+   "ms": 65.5
+  },
+  {
+   "kind": "x25519",
+   "n": 5,
+   "op": "decrypt-first",
+   "rep": 10,
+   "ms": 53.58
+  },
+  {
+   "kind": "x25519",
+   "n": 5,
+   "op": "decrypt-last",
+   "rep": 10,
+   "ms": 58.69
+  },
+  {
+   "kind": "pq",
+   "n": 5,
+   "op": "encrypt",
+   "rep": 10,
+   "ms": 75.53
+  },
+  {
+   "kind": "pq",
+   "n": 5,
+   "op": "decrypt-first",
+   "rep": 10,
+   "ms": 60.21
+  },
+  {
+   "kind": "pq",
+   "n": 5,
+   "op": "decrypt-last",
+   "rep": 10,
+   "ms": 64.57
+  },
+  {
+   "kind": "x25519",
+   "n": 20,
+   "op": "encrypt",
+   "rep": 10,
+   "ms": 99.89
+  },
+  {
+   "kind": "x25519",
+   "n": 20,
+   "op": "decrypt-first",
+   "rep": 10,
+   "ms": 56.32
+  },
+  {
+   "kind": "x25519",
+   "n": 20,
+   "op": "decrypt-last",
+   "rep": 10,
+   "ms": 89.4
+  },
+  {
+   "kind": "pq",
+   "n": 20,
+   "op": "encrypt",
+   "rep": 10,
+   "ms": 127.22
+  },
+  {
+   "kind": "pq",
+   "n": 20,
+   "op": "decrypt-first",
+   "rep": 10,
+   "ms": 70.46
+  },
+  {
+   "kind": "pq",
+   "n": 20,
+   "op": "decrypt-last",
+   "rep": 10,
+   "ms": 100.0
+  },
+  {
+   "kind": "x25519",
+   "n": 50,
+   "op": "encrypt",
+   "rep": 10,
+   "ms": 152.39
+  },
+  {
+   "kind": "x25519",
+   "n": 50,
+   "op": "decrypt-first",
+   "rep": 10,
+   "ms": 57.36
+  },
+  {
+   "kind": "x25519",
+   "n": 50,
+   "op": "decrypt-last",
+   "rep": 10,
+   "ms": 142.34
+  },
+  {
+   "kind": "pq",
+   "n": 50,
+   "op": "encrypt",
+   "rep": 10,
+   "ms": 223.04
+  },
+  {
+   "kind": "pq",
+   "n": 50,
+   "op": "decrypt-first",
+   "rep": 10,
+   "ms": 90.46
+  },
+  {
+   "kind": "pq",
+   "n": 50,
+   "op": "decrypt-last",
+   "rep": 10,
+   "ms": 172.67
+  },
+  {
+   "kind": "none",
+   "n": 0,
+   "op": "sops --version",
+   "rep": 10,
+   "ms": 43.58
+  },
+  {
+   "kind": "x25519",
+   "n": 1,
+   "op": "encrypt",
+   "rep": 11,
+   "ms": 58.91
+  },
+  {
+   "kind": "x25519",
+   "n": 1,
+   "op": "decrypt-first",
+   "rep": 11,
+   "ms": 53.23
+  },
+  {
+   "kind": "pq",
+   "n": 1,
+   "op": "encrypt",
+   "rep": 11,
+   "ms": 59.05
+  },
+  {
+   "kind": "pq",
+   "n": 1,
+   "op": "decrypt-first",
+   "rep": 11,
+   "ms": 57.19
+  },
+  {
+   "kind": "x25519",
+   "n": 5,
+   "op": "encrypt",
+   "rep": 11,
+   "ms": 68.18
+  },
+  {
+   "kind": "x25519",
+   "n": 5,
+   "op": "decrypt-first",
+   "rep": 11,
+   "ms": 55.13
+  },
+  {
+   "kind": "x25519",
+   "n": 5,
+   "op": "decrypt-last",
+   "rep": 11,
+   "ms": 59.97
+  },
+  {
+   "kind": "pq",
+   "n": 5,
+   "op": "encrypt",
+   "rep": 11,
+   "ms": 74.04
+  },
+  {
+   "kind": "pq",
+   "n": 5,
+   "op": "decrypt-first",
+   "rep": 11,
+   "ms": 57.25
+  },
+  {
+   "kind": "pq",
+   "n": 5,
+   "op": "decrypt-last",
+   "rep": 11,
+   "ms": 63.93
+  },
+  {
+   "kind": "x25519",
+   "n": 20,
+   "op": "encrypt",
+   "rep": 11,
+   "ms": 97.62
+  },
+  {
+   "kind": "x25519",
+   "n": 20,
+   "op": "decrypt-first",
+   "rep": 11,
+   "ms": 64.6
+  },
+  {
+   "kind": "x25519",
+   "n": 20,
+   "op": "decrypt-last",
+   "rep": 11,
+   "ms": 94.16
+  },
+  {
+   "kind": "pq",
+   "n": 20,
+   "op": "encrypt",
+   "rep": 11,
+   "ms": 129.57
+  },
+  {
+   "kind": "pq",
+   "n": 20,
+   "op": "decrypt-first",
+   "rep": 11,
+   "ms": 68.27
+  },
+  {
+   "kind": "pq",
+   "n": 20,
+   "op": "decrypt-last",
+   "rep": 11,
+   "ms": 103.01
+  },
+  {
+   "kind": "x25519",
+   "n": 50,
+   "op": "encrypt",
+   "rep": 11,
+   "ms": 154.9
+  },
+  {
+   "kind": "x25519",
+   "n": 50,
+   "op": "decrypt-first",
+   "rep": 11,
+   "ms": 66.15
+  },
+  {
+   "kind": "x25519",
+   "n": 50,
+   "op": "decrypt-last",
+   "rep": 11,
+   "ms": 137.08
+  },
+  {
+   "kind": "pq",
+   "n": 50,
+   "op": "encrypt",
+   "rep": 11,
+   "ms": 236.73
+  },
+  {
+   "kind": "pq",
+   "n": 50,
+   "op": "decrypt-first",
+   "rep": 11,
+   "ms": 86.79
+  },
+  {
+   "kind": "pq",
+   "n": 50,
+   "op": "decrypt-last",
+   "rep": 11,
+   "ms": 171.91
+  },
+  {
+   "kind": "none",
+   "n": 0,
+   "op": "sops --version",
+   "rep": 11,
+   "ms": 40.33
+  },
+  {
+   "kind": "x25519",
+   "n": 1,
+   "op": "encrypt",
+   "rep": 12,
+   "ms": 64.66
+  },
+  {
+   "kind": "x25519",
+   "n": 1,
+   "op": "decrypt-first",
+   "rep": 12,
+   "ms": 54.53
+  },
+  {
+   "kind": "pq",
+   "n": 1,
+   "op": "encrypt",
+   "rep": 12,
+   "ms": 62.11
+  },
+  {
+   "kind": "pq",
+   "n": 1,
+   "op": "decrypt-first",
+   "rep": 12,
+   "ms": 55.61
+  },
+  {
+   "kind": "x25519",
+   "n": 5,
+   "op": "encrypt",
+   "rep": 12,
+   "ms": 69.24
+  },
+  {
+   "kind": "x25519",
+   "n": 5,
+   "op": "decrypt-first",
+   "rep": 12,
+   "ms": 73.42
+  },
+  {
+   "kind": "x25519",
+   "n": 5,
+   "op": "decrypt-last",
+   "rep": 12,
+   "ms": 69.71
+  },
+  {
+   "kind": "pq",
+   "n": 5,
+   "op": "encrypt",
+   "rep": 12,
+   "ms": 108.97
+  },
+  {
+   "kind": "pq",
+   "n": 5,
+   "op": "decrypt-first",
+   "rep": 12,
+   "ms": 59.17
+  },
+  {
+   "kind": "pq",
+   "n": 5,
+   "op": "decrypt-last",
+   "rep": 12,
+   "ms": 98.27
+  },
+  {
+   "kind": "x25519",
+   "n": 20,
+   "op": "encrypt",
+   "rep": 12,
+   "ms": 108.34
+  },
+  {
+   "kind": "x25519",
+   "n": 20,
+   "op": "decrypt-first",
+   "rep": 12,
+   "ms": 56.96
+  },
+  {
+   "kind": "x25519",
+   "n": 20,
+   "op": "decrypt-last",
+   "rep": 12,
+   "ms": 87.33
+  },
+  {
+   "kind": "pq",
+   "n": 20,
+   "op": "encrypt",
+   "rep": 12,
+   "ms": 127.97
+  },
+  {
+   "kind": "pq",
+   "n": 20,
+   "op": "decrypt-first",
+   "rep": 12,
+   "ms": 68.17
+  },
+  {
+   "kind": "pq",
+   "n": 20,
+   "op": "decrypt-last",
+   "rep": 12,
+   "ms": 104.32
+  },
+  {
+   "kind": "x25519",
+   "n": 50,
+   "op": "encrypt",
+   "rep": 12,
+   "ms": 155.39
+  },
+  {
+   "kind": "x25519",
+   "n": 50,
+   "op": "decrypt-first",
+   "rep": 12,
+   "ms": 58.85
+  },
+  {
+   "kind": "x25519",
+   "n": 50,
+   "op": "decrypt-last",
+   "rep": 12,
+   "ms": 142.52
+  },
+  {
+   "kind": "pq",
+   "n": 50,
+   "op": "encrypt",
+   "rep": 12,
+   "ms": 224.52
+  },
+  {
+   "kind": "pq",
+   "n": 50,
+   "op": "decrypt-first",
+   "rep": 12,
+   "ms": 104.76
+  },
+  {
+   "kind": "pq",
+   "n": 50,
+   "op": "decrypt-last",
+   "rep": 12,
+   "ms": 184.18
+  },
+  {
+   "kind": "none",
+   "n": 0,
+   "op": "sops --version",
+   "rep": 12,
+   "ms": 39.31
+  },
+  {
+   "kind": "x25519",
+   "n": 1,
+   "op": "encrypt",
+   "rep": 13,
+   "ms": 60.3
+  },
+  {
+   "kind": "x25519",
+   "n": 1,
+   "op": "decrypt-first",
+   "rep": 13,
+   "ms": 53.65
+  },
+  {
+   "kind": "pq",
+   "n": 1,
+   "op": "encrypt",
+   "rep": 13,
+   "ms": 61.06
+  },
+  {
+   "kind": "pq",
+   "n": 1,
+   "op": "decrypt-first",
+   "rep": 13,
+   "ms": 56.67
+  },
+  {
+   "kind": "x25519",
+   "n": 5,
+   "op": "encrypt",
+   "rep": 13,
+   "ms": 67.85
+  },
+  {
+   "kind": "x25519",
+   "n": 5,
+   "op": "decrypt-first",
+   "rep": 13,
+   "ms": 61.71
+  },
+  {
+   "kind": "x25519",
+   "n": 5,
+   "op": "decrypt-last",
+   "rep": 13,
+   "ms": 65.31
+  },
+  {
+   "kind": "pq",
+   "n": 5,
+   "op": "encrypt",
+   "rep": 13,
+   "ms": 77.0
+  },
+  {
+   "kind": "pq",
+   "n": 5,
+   "op": "decrypt-first",
+   "rep": 13,
+   "ms": 56.16
+  },
+  {
+   "kind": "pq",
+   "n": 5,
+   "op": "decrypt-last",
+   "rep": 13,
+   "ms": 63.31
+  },
+  {
+   "kind": "x25519",
+   "n": 20,
+   "op": "encrypt",
+   "rep": 13,
+   "ms": 98.14
+  },
+  {
+   "kind": "x25519",
+   "n": 20,
+   "op": "decrypt-first",
+   "rep": 13,
+   "ms": 62.99
+  },
+  {
+   "kind": "x25519",
+   "n": 20,
+   "op": "decrypt-last",
+   "rep": 13,
+   "ms": 91.37
+  },
+  {
+   "kind": "pq",
+   "n": 20,
+   "op": "encrypt",
+   "rep": 13,
+   "ms": 129.81
+  },
+  {
+   "kind": "pq",
+   "n": 20,
+   "op": "decrypt-first",
+   "rep": 13,
+   "ms": 69.01
+  },
+  {
+   "kind": "pq",
+   "n": 20,
+   "op": "decrypt-last",
+   "rep": 13,
+   "ms": 103.33
+  },
+  {
+   "kind": "x25519",
+   "n": 50,
+   "op": "encrypt",
+   "rep": 13,
+   "ms": 158.3
+  },
+  {
+   "kind": "x25519",
+   "n": 50,
+   "op": "decrypt-first",
+   "rep": 13,
+   "ms": 58.57
+  },
+  {
+   "kind": "x25519",
+   "n": 50,
+   "op": "decrypt-last",
+   "rep": 13,
+   "ms": 142.07
+  },
+  {
+   "kind": "pq",
+   "n": 50,
+   "op": "encrypt",
+   "rep": 13,
+   "ms": 230.89
+  },
+  {
+   "kind": "pq",
+   "n": 50,
+   "op": "decrypt-first",
+   "rep": 13,
+   "ms": 89.99
+  },
+  {
+   "kind": "pq",
+   "n": 50,
+   "op": "decrypt-last",
+   "rep": 13,
+   "ms": 180.3
+  },
+  {
+   "kind": "none",
+   "n": 0,
+   "op": "sops --version",
+   "rep": 13,
+   "ms": 41.41
+  },
+  {
+   "kind": "x25519",
+   "n": 1,
+   "op": "encrypt",
+   "rep": 14,
+   "ms": 56.63
+  },
+  {
+   "kind": "x25519",
+   "n": 1,
+   "op": "decrypt-first",
+   "rep": 14,
+   "ms": 53.53
+  },
+  {
+   "kind": "pq",
+   "n": 1,
+   "op": "encrypt",
+   "rep": 14,
+   "ms": 67.06
+  },
+  {
+   "kind": "pq",
+   "n": 1,
+   "op": "decrypt-first",
+   "rep": 14,
+   "ms": 56.98
+  },
+  {
+   "kind": "x25519",
+   "n": 5,
+   "op": "encrypt",
+   "rep": 14,
+   "ms": 68.84
+  },
+  {
+   "kind": "x25519",
+   "n": 5,
+   "op": "decrypt-first",
+   "rep": 14,
+   "ms": 53.81
+  },
+  {
+   "kind": "x25519",
+   "n": 5,
+   "op": "decrypt-last",
+   "rep": 14,
+   "ms": 65.17
+  },
+  {
+   "kind": "pq",
+   "n": 5,
+   "op": "encrypt",
+   "rep": 14,
+   "ms": 75.87
+  },
+  {
+   "kind": "pq",
+   "n": 5,
+   "op": "decrypt-first",
+   "rep": 14,
+   "ms": 68.5
+  },
+  {
+   "kind": "pq",
+   "n": 5,
+   "op": "decrypt-last",
+   "rep": 14,
+   "ms": 73.48
+  },
+  {
+   "kind": "x25519",
+   "n": 20,
+   "op": "encrypt",
+   "rep": 14,
+   "ms": 101.64
+  },
+  {
+   "kind": "x25519",
+   "n": 20,
+   "op": "decrypt-first",
+   "rep": 14,
+   "ms": 60.21
+  },
+  {
+   "kind": "x25519",
+   "n": 20,
+   "op": "decrypt-last",
+   "rep": 14,
+   "ms": 90.48
+  },
+  {
+   "kind": "pq",
+   "n": 20,
+   "op": "encrypt",
+   "rep": 14,
+   "ms": 124.9
+  },
+  {
+   "kind": "pq",
+   "n": 20,
+   "op": "decrypt-first",
+   "rep": 14,
+   "ms": 69.34
+  },
+  {
+   "kind": "pq",
+   "n": 20,
+   "op": "decrypt-last",
+   "rep": 14,
+   "ms": 100.71
+  },
+  {
+   "kind": "x25519",
+   "n": 50,
+   "op": "encrypt",
+   "rep": 14,
+   "ms": 193.43
+  },
+  {
+   "kind": "x25519",
+   "n": 50,
+   "op": "decrypt-first",
+   "rep": 14,
+   "ms": 74.0
+  },
+  {
+   "kind": "x25519",
+   "n": 50,
+   "op": "decrypt-last",
+   "rep": 14,
+   "ms": 173.48
+  },
+  {
+   "kind": "pq",
+   "n": 50,
+   "op": "encrypt",
+   "rep": 14,
+   "ms": 233.08
+  },
+  {
+   "kind": "pq",
+   "n": 50,
+   "op": "decrypt-first",
+   "rep": 14,
+   "ms": 90.66
+  },
+  {
+   "kind": "pq",
+   "n": 50,
+   "op": "decrypt-last",
+   "rep": 14,
+   "ms": 169.49
+  },
+  {
+   "kind": "none",
+   "n": 0,
+   "op": "sops --version",
+   "rep": 14,
+   "ms": 38.1
+  },
+  {
+   "kind": "x25519",
+   "n": 1,
+   "op": "encrypt",
+   "rep": 15,
+   "ms": 57.64
+  },
+  {
+   "kind": "x25519",
+   "n": 1,
+   "op": "decrypt-first",
+   "rep": 15,
+   "ms": 55.98
+  },
+  {
+   "kind": "pq",
+   "n": 1,
+   "op": "encrypt",
+   "rep": 15,
+   "ms": 63.95
+  },
+  {
+   "kind": "pq",
+   "n": 1,
+   "op": "decrypt-first",
+   "rep": 15,
+   "ms": 54.26
+  },
+  {
+   "kind": "x25519",
+   "n": 5,
+   "op": "encrypt",
+   "rep": 15,
+   "ms": 68.69
+  },
+  {
+   "kind": "x25519",
+   "n": 5,
+   "op": "decrypt-first",
+   "rep": 15,
+   "ms": 56.07
+  },
+  {
+   "kind": "x25519",
+   "n": 5,
+   "op": "decrypt-last",
+   "rep": 15,
+   "ms": 65.04
+  },
+  {
+   "kind": "pq",
+   "n": 5,
+   "op": "encrypt",
+   "rep": 15,
+   "ms": 78.81
+  },
+  {
+   "kind": "pq",
+   "n": 5,
+   "op": "decrypt-first",
+   "rep": 15,
+   "ms": 55.96
+  },
+  {
+   "kind": "pq",
+   "n": 5,
+   "op": "decrypt-last",
+   "rep": 15,
+   "ms": 69.67
+  },
+  {
+   "kind": "x25519",
+   "n": 20,
+   "op": "encrypt",
+   "rep": 15,
+   "ms": 98.1
+  },
+  {
+   "kind": "x25519",
+   "n": 20,
+   "op": "decrypt-first",
+   "rep": 15,
+   "ms": 55.28
+  },
+  {
+   "kind": "x25519",
+   "n": 20,
+   "op": "decrypt-last",
+   "rep": 15,
+   "ms": 87.57
+  },
+  {
+   "kind": "pq",
+   "n": 20,
+   "op": "encrypt",
+   "rep": 15,
+   "ms": 120.75
+  },
+  {
+   "kind": "pq",
+   "n": 20,
+   "op": "decrypt-first",
+   "rep": 15,
+   "ms": 66.14
+  },
+  {
+   "kind": "pq",
+   "n": 20,
+   "op": "decrypt-last",
+   "rep": 15,
+   "ms": 106.91
+  },
+  {
+   "kind": "x25519",
+   "n": 50,
+   "op": "encrypt",
+   "rep": 15,
+   "ms": 154.07
+  },
+  {
+   "kind": "x25519",
+   "n": 50,
+   "op": "decrypt-first",
+   "rep": 15,
+   "ms": 62.94
+  },
+  {
+   "kind": "x25519",
+   "n": 50,
+   "op": "decrypt-last",
+   "rep": 15,
+   "ms": 149.54
+  },
+  {
+   "kind": "pq",
+   "n": 50,
+   "op": "encrypt",
+   "rep": 15,
+   "ms": 229.71
+  },
+  {
+   "kind": "pq",
+   "n": 50,
+   "op": "decrypt-first",
+   "rep": 15,
+   "ms": 85.92
+  },
+  {
+   "kind": "pq",
+   "n": 50,
+   "op": "decrypt-last",
+   "rep": 15,
+   "ms": 171.0
+  },
+  {
+   "kind": "none",
+   "n": 0,
+   "op": "sops --version",
+   "rep": 15,
+   "ms": 41.43
+  },
+  {
+   "kind": "x25519",
+   "n": 1,
+   "op": "encrypt",
+   "rep": 16,
+   "ms": 59.36
+  },
+  {
+   "kind": "x25519",
+   "n": 1,
+   "op": "decrypt-first",
+   "rep": 16,
+   "ms": 54.24
+  },
+  {
+   "kind": "pq",
+   "n": 1,
+   "op": "encrypt",
+   "rep": 16,
+   "ms": 60.85
+  },
+  {
+   "kind": "pq",
+   "n": 1,
+   "op": "decrypt-first",
+   "rep": 16,
+   "ms": 56.28
+  },
+  {
+   "kind": "x25519",
+   "n": 5,
+   "op": "encrypt",
+   "rep": 16,
+   "ms": 65.4
+  },
+  {
+   "kind": "x25519",
+   "n": 5,
+   "op": "decrypt-first",
+   "rep": 16,
+   "ms": 60.5
+  },
+  {
+   "kind": "x25519",
+   "n": 5,
+   "op": "decrypt-last",
+   "rep": 16,
+   "ms": 67.5
+  },
+  {
+   "kind": "pq",
+   "n": 5,
+   "op": "encrypt",
+   "rep": 16,
+   "ms": 74.98
+  },
+  {
+   "kind": "pq",
+   "n": 5,
+   "op": "decrypt-first",
+   "rep": 16,
+   "ms": 54.07
+  },
+  {
+   "kind": "pq",
+   "n": 5,
+   "op": "decrypt-last",
+   "rep": 16,
+   "ms": 64.47
+  },
+  {
+   "kind": "x25519",
+   "n": 20,
+   "op": "encrypt",
+   "rep": 16,
+   "ms": 100.02
+  },
+  {
+   "kind": "x25519",
+   "n": 20,
+   "op": "decrypt-first",
+   "rep": 16,
+   "ms": 54.19
+  },
+  {
+   "kind": "x25519",
+   "n": 20,
+   "op": "decrypt-last",
+   "rep": 16,
+   "ms": 87.82
+  },
+  {
+   "kind": "pq",
+   "n": 20,
+   "op": "encrypt",
+   "rep": 16,
+   "ms": 128.56
+  },
+  {
+   "kind": "pq",
+   "n": 20,
+   "op": "decrypt-first",
+   "rep": 16,
+   "ms": 67.62
+  },
+  {
+   "kind": "pq",
+   "n": 20,
+   "op": "decrypt-last",
+   "rep": 16,
+   "ms": 100.19
+  },
+  {
+   "kind": "x25519",
+   "n": 50,
+   "op": "encrypt",
+   "rep": 16,
+   "ms": 154.97
+  },
+  {
+   "kind": "x25519",
+   "n": 50,
+   "op": "decrypt-first",
+   "rep": 16,
+   "ms": 69.73
+  },
+  {
+   "kind": "x25519",
+   "n": 50,
+   "op": "decrypt-last",
+   "rep": 16,
+   "ms": 143.21
+  },
+  {
+   "kind": "pq",
+   "n": 50,
+   "op": "encrypt",
+   "rep": 16,
+   "ms": 222.77
+  },
+  {
+   "kind": "pq",
+   "n": 50,
+   "op": "decrypt-first",
+   "rep": 16,
+   "ms": 87.2
+  },
+  {
+   "kind": "pq",
+   "n": 50,
+   "op": "decrypt-last",
+   "rep": 16,
+   "ms": 169.52
+  },
+  {
+   "kind": "none",
+   "n": 0,
+   "op": "sops --version",
+   "rep": 16,
+   "ms": 39.06
+  },
+  {
+   "kind": "x25519",
+   "n": 1,
+   "op": "encrypt",
+   "rep": 17,
+   "ms": 57.62
+  },
+  {
+   "kind": "x25519",
+   "n": 1,
+   "op": "decrypt-first",
+   "rep": 17,
+   "ms": 69.07
+  },
+  {
+   "kind": "pq",
+   "n": 1,
+   "op": "encrypt",
+   "rep": 17,
+   "ms": 76.17
+  },
+  {
+   "kind": "pq",
+   "n": 1,
+   "op": "decrypt-first",
+   "rep": 17,
+   "ms": 60.14
+  },
+  {
+   "kind": "x25519",
+   "n": 5,
+   "op": "encrypt",
+   "rep": 17,
+   "ms": 114.23
+  },
+  {
+   "kind": "x25519",
+   "n": 5,
+   "op": "decrypt-first",
+   "rep": 17,
+   "ms": 59.63
+  },
+  {
+   "kind": "x25519",
+   "n": 5,
+   "op": "decrypt-last",
+   "rep": 17,
+   "ms": 61.4
+  },
+  {
+   "kind": "pq",
+   "n": 5,
+   "op": "encrypt",
+   "rep": 17,
+   "ms": 75.86
+  },
+  {
+   "kind": "pq",
+   "n": 5,
+   "op": "decrypt-first",
+   "rep": 17,
+   "ms": 59.3
+  },
+  {
+   "kind": "pq",
+   "n": 5,
+   "op": "decrypt-last",
+   "rep": 17,
+   "ms": 66.43
+  },
+  {
+   "kind": "x25519",
+   "n": 20,
+   "op": "encrypt",
+   "rep": 17,
+   "ms": 99.04
+  },
+  {
+   "kind": "x25519",
+   "n": 20,
+   "op": "decrypt-first",
+   "rep": 17,
+   "ms": 54.57
+  },
+  {
+   "kind": "x25519",
+   "n": 20,
+   "op": "decrypt-last",
+   "rep": 17,
+   "ms": 87.74
+  },
+  {
+   "kind": "pq",
+   "n": 20,
+   "op": "encrypt",
+   "rep": 17,
+   "ms": 124.69
+  },
+  {
+   "kind": "pq",
+   "n": 20,
+   "op": "decrypt-first",
+   "rep": 17,
+   "ms": 66.59
+  },
+  {
+   "kind": "pq",
+   "n": 20,
+   "op": "decrypt-last",
+   "rep": 17,
+   "ms": 102.7
+  },
+  {
+   "kind": "x25519",
+   "n": 50,
+   "op": "encrypt",
+   "rep": 17,
+   "ms": 178.22
+  },
+  {
+   "kind": "x25519",
+   "n": 50,
+   "op": "decrypt-first",
+   "rep": 17,
+   "ms": 104.85
+  },
+  {
+   "kind": "x25519",
+   "n": 50,
+   "op": "decrypt-last",
+   "rep": 17,
+   "ms": 192.39
+  },
+  {
+   "kind": "pq",
+   "n": 50,
+   "op": "encrypt",
+   "rep": 17,
+   "ms": 256.09
+  },
+  {
+   "kind": "pq",
+   "n": 50,
+   "op": "decrypt-first",
+   "rep": 17,
+   "ms": 90.47
+  },
+  {
+   "kind": "pq",
+   "n": 50,
+   "op": "decrypt-last",
+   "rep": 17,
+   "ms": 174.1
+  },
+  {
+   "kind": "none",
+   "n": 0,
+   "op": "sops --version",
+   "rep": 17,
+   "ms": 38.73
+  },
+  {
+   "kind": "x25519",
+   "n": 1,
+   "op": "encrypt",
+   "rep": 18,
+   "ms": 75.47
+  },
+  {
+   "kind": "x25519",
+   "n": 1,
+   "op": "decrypt-first",
+   "rep": 18,
+   "ms": 53.23
+  },
+  {
+   "kind": "pq",
+   "n": 1,
+   "op": "encrypt",
+   "rep": 18,
+   "ms": 66.75
+  },
+  {
+   "kind": "pq",
+   "n": 1,
+   "op": "decrypt-first",
+   "rep": 18,
+   "ms": 55.95
+  },
+  {
+   "kind": "x25519",
+   "n": 5,
+   "op": "encrypt",
+   "rep": 18,
+   "ms": 70.12
+  },
+  {
+   "kind": "x25519",
+   "n": 5,
+   "op": "decrypt-first",
+   "rep": 18,
+   "ms": 56.22
+  },
+  {
+   "kind": "x25519",
+   "n": 5,
+   "op": "decrypt-last",
+   "rep": 18,
+   "ms": 66.24
+  },
+  {
+   "kind": "pq",
+   "n": 5,
+   "op": "encrypt",
+   "rep": 18,
+   "ms": 77.17
+  },
+  {
+   "kind": "pq",
+   "n": 5,
+   "op": "decrypt-first",
+   "rep": 18,
+   "ms": 56.86
+  },
+  {
+   "kind": "pq",
+   "n": 5,
+   "op": "decrypt-last",
+   "rep": 18,
+   "ms": 67.76
+  },
+  {
+   "kind": "x25519",
+   "n": 20,
+   "op": "encrypt",
+   "rep": 18,
+   "ms": 99.8
+  },
+  {
+   "kind": "x25519",
+   "n": 20,
+   "op": "decrypt-first",
+   "rep": 18,
+   "ms": 56.23
+  },
+  {
+   "kind": "x25519",
+   "n": 20,
+   "op": "decrypt-last",
+   "rep": 18,
+   "ms": 85.39
+  },
+  {
+   "kind": "pq",
+   "n": 20,
+   "op": "encrypt",
+   "rep": 18,
+   "ms": 134.36
+  },
+  {
+   "kind": "pq",
+   "n": 20,
+   "op": "decrypt-first",
+   "rep": 18,
+   "ms": 79.61
+  },
+  {
+   "kind": "pq",
+   "n": 20,
+   "op": "decrypt-last",
+   "rep": 18,
+   "ms": 103.34
+  },
+  {
+   "kind": "x25519",
+   "n": 50,
+   "op": "encrypt",
+   "rep": 18,
+   "ms": 153.26
+  },
+  {
+   "kind": "x25519",
+   "n": 50,
+   "op": "decrypt-first",
+   "rep": 18,
+   "ms": 57.96
+  },
+  {
+   "kind": "x25519",
+   "n": 50,
+   "op": "decrypt-last",
+   "rep": 18,
+   "ms": 144.68
+  },
+  {
+   "kind": "pq",
+   "n": 50,
+   "op": "encrypt",
+   "rep": 18,
+   "ms": 222.24
+  },
+  {
+   "kind": "pq",
+   "n": 50,
+   "op": "decrypt-first",
+   "rep": 18,
+   "ms": 101.77
+  },
+  {
+   "kind": "pq",
+   "n": 50,
+   "op": "decrypt-last",
+   "rep": 18,
+   "ms": 191.46
+  },
+  {
+   "kind": "none",
+   "n": 0,
+   "op": "sops --version",
+   "rep": 18,
+   "ms": 45.36
+  },
+  {
+   "kind": "x25519",
+   "n": 1,
+   "op": "encrypt",
+   "rep": 19,
+   "ms": 63.3
+  },
+  {
+   "kind": "x25519",
+   "n": 1,
+   "op": "decrypt-first",
+   "rep": 19,
+   "ms": 57.76
+  },
+  {
+   "kind": "pq",
+   "n": 1,
+   "op": "encrypt",
+   "rep": 19,
+   "ms": 64.22
+  },
+  {
+   "kind": "pq",
+   "n": 1,
+   "op": "decrypt-first",
+   "rep": 19,
+   "ms": 57.43
+  },
+  {
+   "kind": "x25519",
+   "n": 5,
+   "op": "encrypt",
+   "rep": 19,
+   "ms": 68.02
+  },
+  {
+   "kind": "x25519",
+   "n": 5,
+   "op": "decrypt-first",
+   "rep": 19,
+   "ms": 57.71
+  },
+  {
+   "kind": "x25519",
+   "n": 5,
+   "op": "decrypt-last",
+   "rep": 19,
+   "ms": 63.26
+  },
+  {
+   "kind": "pq",
+   "n": 5,
+   "op": "encrypt",
+   "rep": 19,
+   "ms": 72.67
+  },
+  {
+   "kind": "pq",
+   "n": 5,
+   "op": "decrypt-first",
+   "rep": 19,
+   "ms": 59.42
+  },
+  {
+   "kind": "pq",
+   "n": 5,
+   "op": "decrypt-last",
+   "rep": 19,
+   "ms": 76.64
+  },
+  {
+   "kind": "x25519",
+   "n": 20,
+   "op": "encrypt",
+   "rep": 19,
+   "ms": 95.55
+  },
+  {
+   "kind": "x25519",
+   "n": 20,
+   "op": "decrypt-first",
+   "rep": 19,
+   "ms": 77.68
+  },
+  {
+   "kind": "x25519",
+   "n": 20,
+   "op": "decrypt-last",
+   "rep": 19,
+   "ms": 121.15
+  },
+  {
+   "kind": "pq",
+   "n": 20,
+   "op": "encrypt",
+   "rep": 19,
+   "ms": 173.86
+  },
+  {
+   "kind": "pq",
+   "n": 20,
+   "op": "decrypt-first",
+   "rep": 19,
+   "ms": 68.46
+  },
+  {
+   "kind": "pq",
+   "n": 20,
+   "op": "decrypt-last",
+   "rep": 19,
+   "ms": 103.84
+  },
+  {
+   "kind": "x25519",
+   "n": 50,
+   "op": "encrypt",
+   "rep": 19,
+   "ms": 160.62
+  },
+  {
+   "kind": "x25519",
+   "n": 50,
+   "op": "decrypt-first",
+   "rep": 19,
+   "ms": 57.99
+  },
+  {
+   "kind": "x25519",
+   "n": 50,
+   "op": "decrypt-last",
+   "rep": 19,
+   "ms": 140.53
+  },
+  {
+   "kind": "pq",
+   "n": 50,
+   "op": "encrypt",
+   "rep": 19,
+   "ms": 225.19
+  },
+  {
+   "kind": "pq",
+   "n": 50,
+   "op": "decrypt-first",
+   "rep": 19,
+   "ms": 86.59
+  },
+  {
+   "kind": "pq",
+   "n": 50,
+   "op": "decrypt-last",
+   "rep": 19,
+   "ms": 183.96
+  },
+  {
+   "kind": "none",
+   "n": 0,
+   "op": "sops --version",
+   "rep": 19,
+   "ms": 42.75
+  },
+  {
+   "kind": "x25519",
+   "n": 1,
+   "op": "encrypt",
+   "rep": 20,
+   "ms": 57.88
+  },
+  {
+   "kind": "x25519",
+   "n": 1,
+   "op": "decrypt-first",
+   "rep": 20,
+   "ms": 54.15
+  },
+  {
+   "kind": "pq",
+   "n": 1,
+   "op": "encrypt",
+   "rep": 20,
+   "ms": 61.56
+  },
+  {
+   "kind": "pq",
+   "n": 1,
+   "op": "decrypt-first",
+   "rep": 20,
+   "ms": 57.26
+  },
+  {
+   "kind": "x25519",
+   "n": 5,
+   "op": "encrypt",
+   "rep": 20,
+   "ms": 66.38
+  },
+  {
+   "kind": "x25519",
+   "n": 5,
+   "op": "decrypt-first",
+   "rep": 20,
+   "ms": 53.2
+  },
+  {
+   "kind": "x25519",
+   "n": 5,
+   "op": "decrypt-last",
+   "rep": 20,
+   "ms": 67.03
+  },
+  {
+   "kind": "pq",
+   "n": 5,
+   "op": "encrypt",
+   "rep": 20,
+   "ms": 84.09
+  },
+  {
+   "kind": "pq",
+   "n": 5,
+   "op": "decrypt-first",
+   "rep": 20,
+   "ms": 57.28
+  },
+  {
+   "kind": "pq",
+   "n": 5,
+   "op": "decrypt-last",
+   "rep": 20,
+   "ms": 64.98
+  },
+  {
+   "kind": "x25519",
+   "n": 20,
+   "op": "encrypt",
+   "rep": 20,
+   "ms": 106.86
+  },
+  {
+   "kind": "x25519",
+   "n": 20,
+   "op": "decrypt-first",
+   "rep": 20,
+   "ms": 63.07
+  },
+  {
+   "kind": "x25519",
+   "n": 20,
+   "op": "decrypt-last",
+   "rep": 20,
+   "ms": 86.44
+  },
+  {
+   "kind": "pq",
+   "n": 20,
+   "op": "encrypt",
+   "rep": 20,
+   "ms": 127.05
+  },
+  {
+   "kind": "pq",
+   "n": 20,
+   "op": "decrypt-first",
+   "rep": 20,
+   "ms": 69.13
+  },
+  {
+   "kind": "pq",
+   "n": 20,
+   "op": "decrypt-last",
+   "rep": 20,
+   "ms": 98.75
+  },
+  {
+   "kind": "x25519",
+   "n": 50,
+   "op": "encrypt",
+   "rep": 20,
+   "ms": 152.54
+  },
+  {
+   "kind": "x25519",
+   "n": 50,
+   "op": "decrypt-first",
+   "rep": 20,
+   "ms": 58.49
+  },
+  {
+   "kind": "x25519",
+   "n": 50,
+   "op": "decrypt-last",
+   "rep": 20,
+   "ms": 143.82
+  },
+  {
+   "kind": "pq",
+   "n": 50,
+   "op": "encrypt",
+   "rep": 20,
+   "ms": 227.91
+  },
+  {
+   "kind": "pq",
+   "n": 50,
+   "op": "decrypt-first",
+   "rep": 20,
+   "ms": 100.03
+  },
+  {
+   "kind": "pq",
+   "n": 50,
+   "op": "decrypt-last",
+   "rep": 20,
+   "ms": 173.69
+  },
+  {
+   "kind": "none",
+   "n": 0,
+   "op": "sops --version",
+   "rep": 20,
+   "ms": 43.88
+  },
+  {
+   "kind": "x25519",
+   "n": 1,
+   "op": "encrypt",
+   "rep": 21,
+   "ms": 58.8
+  },
+  {
+   "kind": "x25519",
+   "n": 1,
+   "op": "decrypt-first",
+   "rep": 21,
+   "ms": 52.5
+  },
+  {
+   "kind": "pq",
+   "n": 1,
+   "op": "encrypt",
+   "rep": 21,
+   "ms": 58.97
+  },
+  {
+   "kind": "pq",
+   "n": 1,
+   "op": "decrypt-first",
+   "rep": 21,
+   "ms": 57.36
+  },
+  {
+   "kind": "x25519",
+   "n": 5,
+   "op": "encrypt",
+   "rep": 21,
+   "ms": 65.35
+  },
+  {
+   "kind": "x25519",
+   "n": 5,
+   "op": "decrypt-first",
+   "rep": 21,
+   "ms": 55.82
+  },
+  {
+   "kind": "x25519",
+   "n": 5,
+   "op": "decrypt-last",
+   "rep": 21,
+   "ms": 60.32
+  },
+  {
+   "kind": "pq",
+   "n": 5,
+   "op": "encrypt",
+   "rep": 21,
+   "ms": 87.38
+  },
+  {
+   "kind": "pq",
+   "n": 5,
+   "op": "decrypt-first",
+   "rep": 21,
+   "ms": 73.52
+  },
+  {
+   "kind": "pq",
+   "n": 5,
+   "op": "decrypt-last",
+   "rep": 21,
+   "ms": 80.52
+  },
+  {
+   "kind": "x25519",
+   "n": 20,
+   "op": "encrypt",
+   "rep": 21,
+   "ms": 124.04
+  },
+  {
+   "kind": "x25519",
+   "n": 20,
+   "op": "decrypt-first",
+   "rep": 21,
+   "ms": 74.69
+  },
+  {
+   "kind": "x25519",
+   "n": 20,
+   "op": "decrypt-last",
+   "rep": 21,
+   "ms": 102.3
+  },
+  {
+   "kind": "pq",
+   "n": 20,
+   "op": "encrypt",
+   "rep": 21,
+   "ms": 133.68
+  },
+  {
+   "kind": "pq",
+   "n": 20,
+   "op": "decrypt-first",
+   "rep": 21,
+   "ms": 85.16
+  },
+  {
+   "kind": "pq",
+   "n": 20,
+   "op": "decrypt-last",
+   "rep": 21,
+   "ms": 111.26
+  },
+  {
+   "kind": "x25519",
+   "n": 50,
+   "op": "encrypt",
+   "rep": 21,
+   "ms": 152.17
+  },
+  {
+   "kind": "x25519",
+   "n": 50,
+   "op": "decrypt-first",
+   "rep": 21,
+   "ms": 58.77
+  },
+  {
+   "kind": "x25519",
+   "n": 50,
+   "op": "decrypt-last",
+   "rep": 21,
+   "ms": 152.86
+  },
+  {
+   "kind": "pq",
+   "n": 50,
+   "op": "encrypt",
+   "rep": 21,
+   "ms": 250.41
+  },
+  {
+   "kind": "pq",
+   "n": 50,
+   "op": "decrypt-first",
+   "rep": 21,
+   "ms": 86.42
+  },
+  {
+   "kind": "pq",
+   "n": 50,
+   "op": "decrypt-last",
+   "rep": 21,
+   "ms": 167.79
+  },
+  {
+   "kind": "none",
+   "n": 0,
+   "op": "sops --version",
+   "rep": 21,
+   "ms": 38.56
+  },
+  {
+   "kind": "x25519",
+   "n": 1,
+   "op": "encrypt",
+   "rep": 22,
+   "ms": 58.58
+  },
+  {
+   "kind": "x25519",
+   "n": 1,
+   "op": "decrypt-first",
+   "rep": 22,
+   "ms": 55.83
+  },
+  {
+   "kind": "pq",
+   "n": 1,
+   "op": "encrypt",
+   "rep": 22,
+   "ms": 60.58
+  },
+  {
+   "kind": "pq",
+   "n": 1,
+   "op": "decrypt-first",
+   "rep": 22,
+   "ms": 55.64
+  },
+  {
+   "kind": "x25519",
+   "n": 5,
+   "op": "encrypt",
+   "rep": 22,
+   "ms": 64.81
+  },
+  {
+   "kind": "x25519",
+   "n": 5,
+   "op": "decrypt-first",
+   "rep": 22,
+   "ms": 53.49
+  },
+  {
+   "kind": "x25519",
+   "n": 5,
+   "op": "decrypt-last",
+   "rep": 22,
+   "ms": 60.5
+  },
+  {
+   "kind": "pq",
+   "n": 5,
+   "op": "encrypt",
+   "rep": 22,
+   "ms": 85.49
+  },
+  {
+   "kind": "pq",
+   "n": 5,
+   "op": "decrypt-first",
+   "rep": 22,
+   "ms": 57.41
+  },
+  {
+   "kind": "pq",
+   "n": 5,
+   "op": "decrypt-last",
+   "rep": 22,
+   "ms": 71.69
+  },
+  {
+   "kind": "x25519",
+   "n": 20,
+   "op": "encrypt",
+   "rep": 22,
+   "ms": 97.54
+  },
+  {
+   "kind": "x25519",
+   "n": 20,
+   "op": "decrypt-first",
+   "rep": 22,
+   "ms": 56.44
+  },
+  {
+   "kind": "x25519",
+   "n": 20,
+   "op": "decrypt-last",
+   "rep": 22,
+   "ms": 84.85
+  },
+  {
+   "kind": "pq",
+   "n": 20,
+   "op": "encrypt",
+   "rep": 22,
+   "ms": 125.52
+  },
+  {
+   "kind": "pq",
+   "n": 20,
+   "op": "decrypt-first",
+   "rep": 22,
+   "ms": 66.89
+  },
+  {
+   "kind": "pq",
+   "n": 20,
+   "op": "decrypt-last",
+   "rep": 22,
+   "ms": 112.31
+  },
+  {
+   "kind": "x25519",
+   "n": 50,
+   "op": "encrypt",
+   "rep": 22,
+   "ms": 151.71
+  },
+  {
+   "kind": "x25519",
+   "n": 50,
+   "op": "decrypt-first",
+   "rep": 22,
+   "ms": 60.37
+  },
+  {
+   "kind": "x25519",
+   "n": 50,
+   "op": "decrypt-last",
+   "rep": 22,
+   "ms": 154.49
+  },
+  {
+   "kind": "pq",
+   "n": 50,
+   "op": "encrypt",
+   "rep": 22,
+   "ms": 227.6
+  },
+  {
+   "kind": "pq",
+   "n": 50,
+   "op": "decrypt-first",
+   "rep": 22,
+   "ms": 86.85
+  },
+  {
+   "kind": "pq",
+   "n": 50,
+   "op": "decrypt-last",
+   "rep": 22,
+   "ms": 172.39
+  },
+  {
+   "kind": "none",
+   "n": 0,
+   "op": "sops --version",
+   "rep": 22,
+   "ms": 42.63
+  },
+  {
+   "kind": "x25519",
+   "n": 1,
+   "op": "encrypt",
+   "rep": 23,
+   "ms": 57.18
+  },
+  {
+   "kind": "x25519",
+   "n": 1,
+   "op": "decrypt-first",
+   "rep": 23,
+   "ms": 52.64
+  },
+  {
+   "kind": "pq",
+   "n": 1,
+   "op": "encrypt",
+   "rep": 23,
+   "ms": 78.56
+  },
+  {
+   "kind": "pq",
+   "n": 1,
+   "op": "decrypt-first",
+   "rep": 23,
+   "ms": 63.91
+  },
+  {
+   "kind": "x25519",
+   "n": 5,
+   "op": "encrypt",
+   "rep": 23,
+   "ms": 86.86
+  },
+  {
+   "kind": "x25519",
+   "n": 5,
+   "op": "decrypt-first",
+   "rep": 23,
+   "ms": 74.58
+  },
+  {
+   "kind": "x25519",
+   "n": 5,
+   "op": "decrypt-last",
+   "rep": 23,
+   "ms": 74.35
+  },
+  {
+   "kind": "pq",
+   "n": 5,
+   "op": "encrypt",
+   "rep": 23,
+   "ms": 86.29
+  },
+  {
+   "kind": "pq",
+   "n": 5,
+   "op": "decrypt-first",
+   "rep": 23,
+   "ms": 55.41
+  },
+  {
+   "kind": "pq",
+   "n": 5,
+   "op": "decrypt-last",
+   "rep": 23,
+   "ms": 71.02
+  },
+  {
+   "kind": "x25519",
+   "n": 20,
+   "op": "encrypt",
+   "rep": 23,
+   "ms": 102.15
+  },
+  {
+   "kind": "x25519",
+   "n": 20,
+   "op": "decrypt-first",
+   "rep": 23,
+   "ms": 57.78
+  },
+  {
+   "kind": "x25519",
+   "n": 20,
+   "op": "decrypt-last",
+   "rep": 23,
+   "ms": 91.15
+  },
+  {
+   "kind": "pq",
+   "n": 20,
+   "op": "encrypt",
+   "rep": 23,
+   "ms": 147.68
+  },
+  {
+   "kind": "pq",
+   "n": 20,
+   "op": "decrypt-first",
+   "rep": 23,
+   "ms": 75.65
+  },
+  {
+   "kind": "pq",
+   "n": 20,
+   "op": "decrypt-last",
+   "rep": 23,
+   "ms": 117.74
+  },
+  {
+   "kind": "x25519",
+   "n": 50,
+   "op": "encrypt",
+   "rep": 23,
+   "ms": 197.78
+  },
+  {
+   "kind": "x25519",
+   "n": 50,
+   "op": "decrypt-first",
+   "rep": 23,
+   "ms": 92.3
+  },
+  {
+   "kind": "x25519",
+   "n": 50,
+   "op": "decrypt-last",
+   "rep": 23,
+   "ms": 158.62
+  },
+  {
+   "kind": "pq",
+   "n": 50,
+   "op": "encrypt",
+   "rep": 23,
+   "ms": 222.32
+  },
+  {
+   "kind": "pq",
+   "n": 50,
+   "op": "decrypt-first",
+   "rep": 23,
+   "ms": 89.36
+  },
+  {
+   "kind": "pq",
+   "n": 50,
+   "op": "decrypt-last",
+   "rep": 23,
+   "ms": 168.96
+  },
+  {
+   "kind": "none",
+   "n": 0,
+   "op": "sops --version",
+   "rep": 23,
+   "ms": 39.6
+  },
+  {
+   "kind": "x25519",
+   "n": 1,
+   "op": "encrypt",
+   "rep": 24,
+   "ms": 79.95
+  },
+  {
+   "kind": "x25519",
+   "n": 1,
+   "op": "decrypt-first",
+   "rep": 24,
+   "ms": 69.76
+  },
+  {
+   "kind": "pq",
+   "n": 1,
+   "op": "encrypt",
+   "rep": 24,
+   "ms": 64.74
+  },
+  {
+   "kind": "pq",
+   "n": 1,
+   "op": "decrypt-first",
+   "rep": 24,
+   "ms": 54.87
+  },
+  {
+   "kind": "x25519",
+   "n": 5,
+   "op": "encrypt",
+   "rep": 24,
+   "ms": 85.92
+  },
+  {
+   "kind": "x25519",
+   "n": 5,
+   "op": "decrypt-first",
+   "rep": 24,
+   "ms": 74.96
+  },
+  {
+   "kind": "x25519",
+   "n": 5,
+   "op": "decrypt-last",
+   "rep": 24,
+   "ms": 63.31
+  },
+  {
+   "kind": "pq",
+   "n": 5,
+   "op": "encrypt",
+   "rep": 24,
+   "ms": 85.37
+  },
+  {
+   "kind": "pq",
+   "n": 5,
+   "op": "decrypt-first",
+   "rep": 24,
+   "ms": 62.62
+  },
+  {
+   "kind": "pq",
+   "n": 5,
+   "op": "decrypt-last",
+   "rep": 24,
+   "ms": 76.19
+  },
+  {
+   "kind": "x25519",
+   "n": 20,
+   "op": "encrypt",
+   "rep": 24,
+   "ms": 109.26
+  },
+  {
+   "kind": "x25519",
+   "n": 20,
+   "op": "decrypt-first",
+   "rep": 24,
+   "ms": 68.14
+  },
+  {
+   "kind": "x25519",
+   "n": 20,
+   "op": "decrypt-last",
+   "rep": 24,
+   "ms": 90.43
+  },
+  {
+   "kind": "pq",
+   "n": 20,
+   "op": "encrypt",
+   "rep": 24,
+   "ms": 139.3
+  },
+  {
+   "kind": "pq",
+   "n": 20,
+   "op": "decrypt-first",
+   "rep": 24,
+   "ms": 69.88
+  },
+  {
+   "kind": "pq",
+   "n": 20,
+   "op": "decrypt-last",
+   "rep": 24,
+   "ms": 100.3
+  },
+  {
+   "kind": "x25519",
+   "n": 50,
+   "op": "encrypt",
+   "rep": 24,
+   "ms": 151.92
+  },
+  {
+   "kind": "x25519",
+   "n": 50,
+   "op": "decrypt-first",
+   "rep": 24,
+   "ms": 65.14
+  },
+  {
+   "kind": "x25519",
+   "n": 50,
+   "op": "decrypt-last",
+   "rep": 24,
+   "ms": 155.03
+  },
+  {
+   "kind": "pq",
+   "n": 50,
+   "op": "encrypt",
+   "rep": 24,
+   "ms": 218.23
+  },
+  {
+   "kind": "pq",
+   "n": 50,
+   "op": "decrypt-first",
+   "rep": 24,
+   "ms": 85.9
+  },
+  {
+   "kind": "pq",
+   "n": 50,
+   "op": "decrypt-last",
+   "rep": 24,
+   "ms": 177.37
+  },
+  {
+   "kind": "none",
+   "n": 0,
+   "op": "sops --version",
+   "rep": 24,
+   "ms": 41.43
+  },
+  {
+   "kind": "x25519",
+   "n": 1,
+   "op": "encrypt",
+   "rep": 25,
+   "ms": 58.76
+  },
+  {
+   "kind": "x25519",
+   "n": 1,
+   "op": "decrypt-first",
+   "rep": 25,
+   "ms": 52.9
+  },
+  {
+   "kind": "pq",
+   "n": 1,
+   "op": "encrypt",
+   "rep": 25,
+   "ms": 60.73
+  },
+  {
+   "kind": "pq",
+   "n": 1,
+   "op": "decrypt-first",
+   "rep": 25,
+   "ms": 52.33
+  },
+  {
+   "kind": "x25519",
+   "n": 5,
+   "op": "encrypt",
+   "rep": 25,
+   "ms": 66.3
+  },
+  {
+   "kind": "x25519",
+   "n": 5,
+   "op": "decrypt-first",
+   "rep": 25,
+   "ms": 52.95
+  },
+  {
+   "kind": "x25519",
+   "n": 5,
+   "op": "decrypt-last",
+   "rep": 25,
+   "ms": 59.8
+  },
+  {
+   "kind": "pq",
+   "n": 5,
+   "op": "encrypt",
+   "rep": 25,
+   "ms": 76.3
+  },
+  {
+   "kind": "pq",
+   "n": 5,
+   "op": "decrypt-first",
+   "rep": 25,
+   "ms": 57.94
+  },
+  {
+   "kind": "pq",
+   "n": 5,
+   "op": "decrypt-last",
+   "rep": 25,
+   "ms": 62.91
+  },
+  {
+   "kind": "x25519",
+   "n": 20,
+   "op": "encrypt",
+   "rep": 25,
+   "ms": 94.84
+  },
+  {
+   "kind": "x25519",
+   "n": 20,
+   "op": "decrypt-first",
+   "rep": 25,
+   "ms": 58.94
+  },
+  {
+   "kind": "x25519",
+   "n": 20,
+   "op": "decrypt-last",
+   "rep": 25,
+   "ms": 91.65
+  },
+  {
+   "kind": "pq",
+   "n": 20,
+   "op": "encrypt",
+   "rep": 25,
+   "ms": 135.11
+  },
+  {
+   "kind": "pq",
+   "n": 20,
+   "op": "decrypt-first",
+   "rep": 25,
+   "ms": 66.25
+  },
+  {
+   "kind": "pq",
+   "n": 20,
+   "op": "decrypt-last",
+   "rep": 25,
+   "ms": 101.74
+  },
+  {
+   "kind": "x25519",
+   "n": 50,
+   "op": "encrypt",
+   "rep": 25,
+   "ms": 149.72
+  },
+  {
+   "kind": "x25519",
+   "n": 50,
+   "op": "decrypt-first",
+   "rep": 25,
+   "ms": 57.74
+  },
+  {
+   "kind": "x25519",
+   "n": 50,
+   "op": "decrypt-last",
+   "rep": 25,
+   "ms": 137.17
+  },
+  {
+   "kind": "pq",
+   "n": 50,
+   "op": "encrypt",
+   "rep": 25,
+   "ms": 227.41
+  },
+  {
+   "kind": "pq",
+   "n": 50,
+   "op": "decrypt-first",
+   "rep": 25,
+   "ms": 85.71
+  },
+  {
+   "kind": "pq",
+   "n": 50,
+   "op": "decrypt-last",
+   "rep": 25,
+   "ms": 180.61
+  },
+  {
+   "kind": "none",
+   "n": 0,
+   "op": "sops --version",
+   "rep": 25,
+   "ms": 45.75
+  },
+  {
+   "kind": "x25519",
+   "n": 1,
+   "op": "encrypt",
+   "rep": 26,
+   "ms": 61.74
+  },
+  {
+   "kind": "x25519",
+   "n": 1,
+   "op": "decrypt-first",
+   "rep": 26,
+   "ms": 55.25
+  },
+  {
+   "kind": "pq",
+   "n": 1,
+   "op": "encrypt",
+   "rep": 26,
+   "ms": 60.56
+  },
+  {
+   "kind": "pq",
+   "n": 1,
+   "op": "decrypt-first",
+   "rep": 26,
+   "ms": 58.4
+  },
+  {
+   "kind": "x25519",
+   "n": 5,
+   "op": "encrypt",
+   "rep": 26,
+   "ms": 65.83
+  },
+  {
+   "kind": "x25519",
+   "n": 5,
+   "op": "decrypt-first",
+   "rep": 26,
+   "ms": 52.6
+  },
+  {
+   "kind": "x25519",
+   "n": 5,
+   "op": "decrypt-last",
+   "rep": 26,
+   "ms": 58.85
+  },
+  {
+   "kind": "pq",
+   "n": 5,
+   "op": "encrypt",
+   "rep": 26,
+   "ms": 75.2
+  },
+  {
+   "kind": "pq",
+   "n": 5,
+   "op": "decrypt-first",
+   "rep": 26,
+   "ms": 58.09
+  },
+  {
+   "kind": "pq",
+   "n": 5,
+   "op": "decrypt-last",
+   "rep": 26,
+   "ms": 62.5
+  },
+  {
+   "kind": "x25519",
+   "n": 20,
+   "op": "encrypt",
+   "rep": 26,
+   "ms": 94.48
+  },
+  {
+   "kind": "x25519",
+   "n": 20,
+   "op": "decrypt-first",
+   "rep": 26,
+   "ms": 56.19
+  },
+  {
+   "kind": "x25519",
+   "n": 20,
+   "op": "decrypt-last",
+   "rep": 26,
+   "ms": 101.84
+  },
+  {
+   "kind": "pq",
+   "n": 20,
+   "op": "encrypt",
+   "rep": 26,
+   "ms": 161.14
+  },
+  {
+   "kind": "pq",
+   "n": 20,
+   "op": "decrypt-first",
+   "rep": 26,
+   "ms": 73.08
+  },
+  {
+   "kind": "pq",
+   "n": 20,
+   "op": "decrypt-last",
+   "rep": 26,
+   "ms": 135.45
+  },
+  {
+   "kind": "x25519",
+   "n": 50,
+   "op": "encrypt",
+   "rep": 26,
+   "ms": 157.57
+  },
+  {
+   "kind": "x25519",
+   "n": 50,
+   "op": "decrypt-first",
+   "rep": 26,
+   "ms": 63.99
+  },
+  {
+   "kind": "x25519",
+   "n": 50,
+   "op": "decrypt-last",
+   "rep": 26,
+   "ms": 140.07
+  },
+  {
+   "kind": "pq",
+   "n": 50,
+   "op": "encrypt",
+   "rep": 26,
+   "ms": 225.23
+  },
+  {
+   "kind": "pq",
+   "n": 50,
+   "op": "decrypt-first",
+   "rep": 26,
+   "ms": 102.94
+  },
+  {
+   "kind": "pq",
+   "n": 50,
+   "op": "decrypt-last",
+   "rep": 26,
+   "ms": 172.97
+  },
+  {
+   "kind": "none",
+   "n": 0,
+   "op": "sops --version",
+   "rep": 26,
+   "ms": 40.46
+  },
+  {
+   "kind": "x25519",
+   "n": 1,
+   "op": "encrypt",
+   "rep": 27,
+   "ms": 57.13
+  },
+  {
+   "kind": "x25519",
+   "n": 1,
+   "op": "decrypt-first",
+   "rep": 27,
+   "ms": 54.27
+  },
+  {
+   "kind": "pq",
+   "n": 1,
+   "op": "encrypt",
+   "rep": 27,
+   "ms": 59.03
+  },
+  {
+   "kind": "pq",
+   "n": 1,
+   "op": "decrypt-first",
+   "rep": 27,
+   "ms": 53.18
+  },
+  {
+   "kind": "x25519",
+   "n": 5,
+   "op": "encrypt",
+   "rep": 27,
+   "ms": 64.69
+  },
+  {
+   "kind": "x25519",
+   "n": 5,
+   "op": "decrypt-first",
+   "rep": 27,
+   "ms": 52.11
+  },
+  {
+   "kind": "x25519",
+   "n": 5,
+   "op": "decrypt-last",
+   "rep": 27,
+   "ms": 61.38
+  },
+  {
+   "kind": "pq",
+   "n": 5,
+   "op": "encrypt",
+   "rep": 27,
+   "ms": 87.6
+  },
+  {
+   "kind": "pq",
+   "n": 5,
+   "op": "decrypt-first",
+   "rep": 27,
+   "ms": 62.46
+  },
+  {
+   "kind": "pq",
+   "n": 5,
+   "op": "decrypt-last",
+   "rep": 27,
+   "ms": 63.45
+  },
+  {
+   "kind": "x25519",
+   "n": 20,
+   "op": "encrypt",
+   "rep": 27,
+   "ms": 92.74
+  },
+  {
+   "kind": "x25519",
+   "n": 20,
+   "op": "decrypt-first",
+   "rep": 27,
+   "ms": 55.01
+  },
+  {
+   "kind": "x25519",
+   "n": 20,
+   "op": "decrypt-last",
+   "rep": 27,
+   "ms": 85.52
+  },
+  {
+   "kind": "pq",
+   "n": 20,
+   "op": "encrypt",
+   "rep": 27,
+   "ms": 125.82
+  },
+  {
+   "kind": "pq",
+   "n": 20,
+   "op": "decrypt-first",
+   "rep": 27,
+   "ms": 68.96
+  },
+  {
+   "kind": "pq",
+   "n": 20,
+   "op": "decrypt-last",
+   "rep": 27,
+   "ms": 100.75
+  },
+  {
+   "kind": "x25519",
+   "n": 50,
+   "op": "encrypt",
+   "rep": 27,
+   "ms": 151.64
+  },
+  {
+   "kind": "x25519",
+   "n": 50,
+   "op": "decrypt-first",
+   "rep": 27,
+   "ms": 60.4
+  },
+  {
+   "kind": "x25519",
+   "n": 50,
+   "op": "decrypt-last",
+   "rep": 27,
+   "ms": 141.61
+  },
+  {
+   "kind": "pq",
+   "n": 50,
+   "op": "encrypt",
+   "rep": 27,
+   "ms": 225.55
+  },
+  {
+   "kind": "pq",
+   "n": 50,
+   "op": "decrypt-first",
+   "rep": 27,
+   "ms": 87.98
+  },
+  {
+   "kind": "pq",
+   "n": 50,
+   "op": "decrypt-last",
+   "rep": 27,
+   "ms": 178.87
+  },
+  {
+   "kind": "none",
+   "n": 0,
+   "op": "sops --version",
+   "rep": 27,
+   "ms": 56.43
+  },
+  {
+   "kind": "x25519",
+   "n": 1,
+   "op": "encrypt",
+   "rep": 28,
+   "ms": 72.02
+  },
+  {
+   "kind": "x25519",
+   "n": 1,
+   "op": "decrypt-first",
+   "rep": 28,
+   "ms": 54.08
+  },
+  {
+   "kind": "pq",
+   "n": 1,
+   "op": "encrypt",
+   "rep": 28,
+   "ms": 61.34
+  },
+  {
+   "kind": "pq",
+   "n": 1,
+   "op": "decrypt-first",
+   "rep": 28,
+   "ms": 54.09
+  },
+  {
+   "kind": "x25519",
+   "n": 5,
+   "op": "encrypt",
+   "rep": 28,
+   "ms": 64.79
+  },
+  {
+   "kind": "x25519",
+   "n": 5,
+   "op": "decrypt-first",
+   "rep": 28,
+   "ms": 53.36
+  },
+  {
+   "kind": "x25519",
+   "n": 5,
+   "op": "decrypt-last",
+   "rep": 28,
+   "ms": 62.86
+  },
+  {
+   "kind": "pq",
+   "n": 5,
+   "op": "encrypt",
+   "rep": 28,
+   "ms": 74.17
+  },
+  {
+   "kind": "pq",
+   "n": 5,
+   "op": "decrypt-first",
+   "rep": 28,
+   "ms": 58.74
+  },
+  {
+   "kind": "pq",
+   "n": 5,
+   "op": "decrypt-last",
+   "rep": 28,
+   "ms": 62.84
+  },
+  {
+   "kind": "x25519",
+   "n": 20,
+   "op": "encrypt",
+   "rep": 28,
+   "ms": 93.65
+  },
+  {
+   "kind": "x25519",
+   "n": 20,
+   "op": "decrypt-first",
+   "rep": 28,
+   "ms": 60.27
+  },
+  {
+   "kind": "x25519",
+   "n": 20,
+   "op": "decrypt-last",
+   "rep": 28,
+   "ms": 93.59
+  },
+  {
+   "kind": "pq",
+   "n": 20,
+   "op": "encrypt",
+   "rep": 28,
+   "ms": 127.25
+  },
+  {
+   "kind": "pq",
+   "n": 20,
+   "op": "decrypt-first",
+   "rep": 28,
+   "ms": 75.5
+  },
+  {
+   "kind": "pq",
+   "n": 20,
+   "op": "decrypt-last",
+   "rep": 28,
+   "ms": 98.87
+  },
+  {
+   "kind": "x25519",
+   "n": 50,
+   "op": "encrypt",
+   "rep": 28,
+   "ms": 149.96
+  },
+  {
+   "kind": "x25519",
+   "n": 50,
+   "op": "decrypt-first",
+   "rep": 28,
+   "ms": 64.71
+  },
+  {
+   "kind": "x25519",
+   "n": 50,
+   "op": "decrypt-last",
+   "rep": 28,
+   "ms": 137.99
+  },
+  {
+   "kind": "pq",
+   "n": 50,
+   "op": "encrypt",
+   "rep": 28,
+   "ms": 218.21
+  },
+  {
+   "kind": "pq",
+   "n": 50,
+   "op": "decrypt-first",
+   "rep": 28,
+   "ms": 117.69
+  },
+  {
+   "kind": "pq",
+   "n": 50,
+   "op": "decrypt-last",
+   "rep": 28,
+   "ms": 196.58
+  },
+  {
+   "kind": "none",
+   "n": 0,
+   "op": "sops --version",
+   "rep": 28,
+   "ms": 55.0
+  },
+  {
+   "kind": "x25519",
+   "n": 1,
+   "op": "encrypt",
+   "rep": 29,
+   "ms": 65.76
+  },
+  {
+   "kind": "x25519",
+   "n": 1,
+   "op": "decrypt-first",
+   "rep": 29,
+   "ms": 54.21
+  },
+  {
+   "kind": "pq",
+   "n": 1,
+   "op": "encrypt",
+   "rep": 29,
+   "ms": 59.33
+  },
+  {
+   "kind": "pq",
+   "n": 1,
+   "op": "decrypt-first",
+   "rep": 29,
+   "ms": 53.33
+  },
+  {
+   "kind": "x25519",
+   "n": 5,
+   "op": "encrypt",
+   "rep": 29,
+   "ms": 66.48
+  },
+  {
+   "kind": "x25519",
+   "n": 5,
+   "op": "decrypt-first",
+   "rep": 29,
+   "ms": 53.65
+  },
+  {
+   "kind": "x25519",
+   "n": 5,
+   "op": "decrypt-last",
+   "rep": 29,
+   "ms": 68.94
+  },
+  {
+   "kind": "pq",
+   "n": 5,
+   "op": "encrypt",
+   "rep": 29,
+   "ms": 74.83
+  },
+  {
+   "kind": "pq",
+   "n": 5,
+   "op": "decrypt-first",
+   "rep": 29,
+   "ms": 59.05
+  },
+  {
+   "kind": "pq",
+   "n": 5,
+   "op": "decrypt-last",
+   "rep": 29,
+   "ms": 63.53
+  },
+  {
+   "kind": "x25519",
+   "n": 20,
+   "op": "encrypt",
+   "rep": 29,
+   "ms": 94.27
+  },
+  {
+   "kind": "x25519",
+   "n": 20,
+   "op": "decrypt-first",
+   "rep": 29,
+   "ms": 57.96
+  },
+  {
+   "kind": "x25519",
+   "n": 20,
+   "op": "decrypt-last",
+   "rep": 29,
+   "ms": 90.4
+  },
+  {
+   "kind": "pq",
+   "n": 20,
+   "op": "encrypt",
+   "rep": 29,
+   "ms": 125.7
+  },
+  {
+   "kind": "pq",
+   "n": 20,
+   "op": "decrypt-first",
+   "rep": 29,
+   "ms": 65.37
+  },
+  {
+   "kind": "pq",
+   "n": 20,
+   "op": "decrypt-last",
+   "rep": 29,
+   "ms": 99.26
+  },
+  {
+   "kind": "x25519",
+   "n": 50,
+   "op": "encrypt",
+   "rep": 29,
+   "ms": 148.66
+  },
+  {
+   "kind": "x25519",
+   "n": 50,
+   "op": "decrypt-first",
+   "rep": 29,
+   "ms": 59.41
+  },
+  {
+   "kind": "x25519",
+   "n": 50,
+   "op": "decrypt-last",
+   "rep": 29,
+   "ms": 138.92
+  },
+  {
+   "kind": "pq",
+   "n": 50,
+   "op": "encrypt",
+   "rep": 29,
+   "ms": 217.75
+  },
+  {
+   "kind": "pq",
+   "n": 50,
+   "op": "decrypt-first",
+   "rep": 29,
+   "ms": 95.74
+  },
+  {
+   "kind": "pq",
+   "n": 50,
+   "op": "decrypt-last",
+   "rep": 29,
+   "ms": 167.69
+  },
+  {
+   "kind": "none",
+   "n": 0,
+   "op": "sops --version",
+   "rep": 29,
+   "ms": 41.51
+  }
+ ]
+}

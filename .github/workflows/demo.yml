@@ -1,0 +1,15 @@
+name: demo
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./scripts/00-install.sh
+      - run: ./scripts/02-compat.sh
+      - run: ./scripts/04-rotate-demo.sh
+      - run: git diff --stat -- results/ || true
