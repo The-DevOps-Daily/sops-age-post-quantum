@@ -13,11 +13,13 @@ Verdicts:
   MIXED     post-quantum and classic wrapping in the same file
   CLASSIC   only classic wrapping (X25519, SSH, P-256, PGP, Azure Key Vault RSA)
   UNKNOWN   an age stanza type this script does not know, or no keys found
-  KMS       AWS KMS, GCP KMS or Vault transit wrapping: symmetric inside the
-            provider, not assessed here (see the post); combined with age
-            stanzas it shows as PQ+KMS
-The scope is the common single key group. Files that use several key groups
-(Shamir threshold) are flagged, because there one stanza unwraps only a share.
+  KMS       AWS KMS, GCP KMS or Vault transit wrapping. AWS and GCP KMS, as
+            SOPS uses them, wrap with a symmetric key inside the provider;
+            Vault transit depends on the key type. Not assessed here; combined
+            with age stanzas it shows as PQ+KMS
+  GROUPS    several key groups (Shamir threshold): one stanza unwraps only a
+            share of the data key, so the file is not assessed
+The scope is the common single key group.
 
 --history also reads every blob of every SOPS file in the git history (all
 refs, including merges), because re-encrypting the current files does not
@@ -112,9 +114,16 @@ def analyse(text):
     else:
         verdict = "UNKNOWN"
     groups = re.search(r"key_groups|shamir_threshold[\"'\s:=]+[\"']?([2-9]|\d\d)", norm) is not None
+    if groups:
+        verdict = "GROUPS"
     values = set(ENC_VALUE_RE.findall(text))
+    # For history: does any single stanza in this version unwrap the whole data
+    # key with classic cryptography? Independent of the verdict, so an unknown
+    # stanza next to an X25519 one still counts.
+    has_classic = bool(classic) and not groups
     return {"verdict": verdict, "stanzas": dict(by_type), "other_keys": others,
-            "lastmodified": lm.group(1), "key_groups": groups, "_values": values}
+            "lastmodified": lm.group(1), "key_groups": groups, "_values": values,
+            "_has_classic": has_classic}
 
 
 def recipient_kind(r):
@@ -148,6 +157,19 @@ def walk(root):
             yield os.path.join(dirpath, name)
 
 
+def contains(path, marker, chunk=1 << 20):
+    """Stream a large file looking for marker, without loading it whole."""
+    tail = b""
+    with open(path, "rb") as f:
+        while True:
+            block = f.read(chunk)
+            if not block:
+                return False
+            if marker in tail + block:
+                return True
+            tail = block[-len(marker):]
+
+
 def scan_tree(root):
     files, configs, skipped = {}, {}, {}
     for path in walk(root):
@@ -157,9 +179,8 @@ def scan_tree(root):
             continue
         try:
             if os.path.getsize(path) > MAX_BYTES:
-                with open(path, "rb") as f:
-                    if b"ENC[AES256_GCM," in f.read(1_000_000):
-                        skipped[rel] = f"larger than {MAX_BYTES} bytes"
+                if contains(path, b"ENC[AES256_GCM,"):
+                    skipped[rel] = f"larger than {MAX_BYTES} bytes"
                 continue
             with open(path, "rb") as f:
                 text = f.read().decode("utf-8", errors="replace")
@@ -204,7 +225,7 @@ def scan_history(root, current):
                 versions.append((sha, info))
         if not versions:
             continue
-        classic = [(s, i) for s, i in versions if i["verdict"] in ("CLASSIC", "MIXED")]
+        classic = [(s, i) for s, i in versions if i["_has_classic"]]
         now = current.get(path)
         # Identical ENC[...] strings (same data, IV and tag) are strong evidence
         # of the same data key: under a different key the chance of a match is

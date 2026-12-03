@@ -110,10 +110,10 @@ printf '#!/bin/sh\nsed -i "s/^session_secret: .*/session_secret: edited/" "$1"\n
 case_ "sops 3.13.3 edit and set keep the ciphertext of untouched values" 0 "changed ENC values: edit 2, set 2" -- sh -c "cp pq.sops.yaml e.yaml && cp pq.sops.yaml s.yaml && EDITOR=$WORK/editor.sh SOPS_AGE_KEY_FILE=pq.key '$B/sops-3.13.3' edit e.yaml && SOPS_AGE_KEY_FILE=pq.key '$B/sops-3.13.3' set s.yaml '[\"session_secret\"]' '\"x\"' && python3 -c '
 import re, sys
 enc = lambda f: re.findall(r\"ENC\\[[^]]*\\]\", open(f).read())
-a = enc(\"pq.sops.yaml\")
-d = lambda f: sum(1 for x, y in zip(a, enc(f)) if x != y)
-de, ds = d(\"e.yaml\"), d(\"s.yaml\")
-print(f\"values: {len(a)}, changed ENC values: edit {de}, set {ds} (the edited value and the mac)\")'"
+a, e, t = enc(\"pq.sops.yaml\"), enc(\"e.yaml\"), enc(\"s.yaml\")
+de, ds = sum(x != y for x, y in zip(a, e)), sum(x != y for x, y in zip(a, t))
+print(f\"values: {len(a)}, changed ENC values: edit {de}, set {ds} (the edited value and the mac)\")
+sys.exit(0 if len(a) == len(e) == len(t) and de == ds == 2 else 1)'"
 case_ "sops 3.13.3 reads a key file with X25519 + PQ identities" 0 "app" -- sh -c "SOPS_AGE_KEY_FILE=both.key '$B/sops-3.13.3' decrypt --extract '[\"database\"][\"user\"]' x.sops.yaml"
 case_ "sops 3.13.3 reads SOPS_AGE_KEY with both identities" 0 "app" -- sh -c "SOPS_AGE_KEY=\"\$(cat both.key)\" '$B/sops-3.13.3' decrypt --extract '[\"database\"][\"user\"]' pq.sops.yaml"
 
