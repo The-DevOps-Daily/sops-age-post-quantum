@@ -6,7 +6,8 @@ wall-clock time for encrypt and decrypt, X25519 vs ML-KEM-768 hybrid, at 1 to
     python3 scripts/03-bench.py [--reps 20]
 
 Timings are whole `sops` process runs, which is what a developer or a CI job
-pays. X25519 and PQ runs are interleaved so that drift on the host hits both.
+pays. X25519 and PQ runs are interleaved, and the order of the whole list is
+reversed on every other round, so that drift on the host hits both alike.
 """
 import hashlib
 import json
@@ -55,15 +56,16 @@ def timed(cmd, env, out_path=None):
 def main():
     shutil.rmtree(WORK, ignore_errors=True)
     os.makedirs(WORK)
-    base_env = {k: v for k, v in os.environ.items() if not k.startswith(("SOPS_", "AGE_"))}
+    base_env = {k: v for k, v in os.environ.items() if not k.startswith(("SOPS_", "AGE_", "XDG_"))}
     base_env["HOME"] = WORK  # keep sops away from the caller's ~/.ssh and keys.txt
+    base_env["XDG_CONFIG_HOME"] = os.path.join(WORK, ".config")
     base_env["AGE_PQC_WARNINGS"] = "SILENCE_I_KNOW_ITS_NOT_SAFE"  # age CLI only, quiet stderr
 
     keys = {kind: [keygen(kind, i) for i in range(max(COUNTS))] for kind in ("x25519", "pq")}
     src = open(FIXTURE, "rb").read()
     stamp = hashlib.sha256(open(__file__, "rb").read() + src).hexdigest()[:16]
     result = {"stamp": stamp, "reps": REPS, "warmup": WARMUP,
-              "host": {"machine": platform.machine(), "kernel": platform.release(),
+              "order": "interleaved, reversed on odd rounds", "host": {"machine": platform.machine(), "kernel": platform.release(),
                        "cpu": cpu_model(), "nproc": os.cpu_count()},
               "versions": {"sops": sh([SOPS, "--version", "--disable-version-check"]).stdout.decode().split("\n")[0],
                            "age": sh([AGE, "--version"]).stdout.decode().strip()},
@@ -114,7 +116,7 @@ def main():
     ops.append(("none", 0, "sops --version", [SOPS, "--version", "--disable-version-check"], base_env))
 
     for rep in range(-WARMUP, REPS):
-        for kind, n, op, cmd, env in ops:
+        for kind, n, op, cmd, env in (ops if rep % 2 == 0 else ops[::-1]):
             dt = timed(cmd, env, null_out)
             if rep >= 0:
                 result["samples"].append({"kind": kind, "n": n, "op": op, "rep": rep, "ms": round(dt, 2)})

@@ -2,17 +2,29 @@
 """List every key a SOPS file's data key is wrapped to, and say which ones are
 not post-quantum.
 
-    python3 scripts/01-inventory.py [REPO_DIR] [--history] [--json] [--strict]
+    python3 scripts/01-inventory.py [REPO_DIR] [--history] [--json] [--strict] [--allow-kms]
 
 It reads the age stanza types inside each `enc` block instead of trusting the
 recipient string, so plugin and tagged recipients are classified by what is
 actually in the ciphertext. Standard library only; it never decrypts anything.
 
---history also walks every blob of every SOPS file in the git history, because
-re-encrypting HEAD does not change the copies that clones, forks and backups
-already hold.
+Verdicts:
+  PQ-ONLY   every age stanza is post-quantum, no other key types
+  MIXED     post-quantum and classic wrapping in the same file
+  CLASSIC   only classic wrapping (X25519, SSH, P-256, PGP, Azure Key Vault RSA)
+  UNKNOWN   an age stanza type this script does not know, or no keys found
+  KMS       AWS KMS, GCP KMS or Vault transit wrapping: symmetric inside the
+            provider, not assessed here (see the post); combined with age
+            stanzas it shows as PQ+KMS
+The scope is the common single key group. Files that use several key groups
+(Shamir threshold) are flagged, because there one stanza unwraps only a share.
 
---strict exits 1 if any file is wrapped to a non-PQ key, for use as a CI check.
+--history also reads every blob of every SOPS file in the git history (all
+refs, including merges), because re-encrypting the current files does not
+change the copies that clones, forks and backups already hold.
+
+--strict exits 1 if any file is not PQ-ONLY (KMS and PQ+KMS pass only with
+--allow-kms), or if a candidate file could not be read. For CI.
 """
 import base64
 import json
@@ -22,20 +34,16 @@ import subprocess
 import sys
 from collections import Counter, defaultdict
 
-# age stanza types (first word after "->" in an age header) and what they are.
-PQ_STANZAS = {"mlkem768x25519": "age PQ hybrid (age1pq1)",
-              "mlkem768p256tag": "age PQ tagged (age1tagpq1)",
-              "mlkem768p256tagv2": "age PQ tagged (age1tagpq1)",
-              "scrypt": "age passphrase"}
-CLASSIC_STANZAS = {"X25519": "age X25519 (age1)",
-                   "ssh-ed25519": "age SSH Ed25519",
-                   "ssh-rsa": "age SSH RSA",
-                   "p256tag": "age P-256 tagged (age1tag1)",
-                   "p256tagv2": "age P-256 tagged (age1tag1)",
-                   "piv-p256": "age YubiKey/Secure Enclave",
-                   "tpm-ecc": "age TPM"}
+# age stanza types (first word after "->" in an age header). The classic list
+# follows age v1.4.0's cmd/age/pqc.go.
+PQ_STANZAS = {"mlkem768x25519", "mlkem768p256tag", "mlkem768p256tagv2", "scrypt"}
+CLASSIC_STANZAS = {"X25519", "ssh-ed25519", "ssh-rsa", "p256tag", "p256tagv2", "piv-p256",
+                   "tpm-ecc", "tlock", "ledger-k256", "gpg-v1", "resign-pkesk-v1"}
+PASSING = {"PQ-ONLY"}
+PASSING_WITH_KMS = {"PQ-ONLY", "KMS", "PQ+KMS"}
 
 SKIP_DIRS = {".git", "node_modules", ".terraform", "vendor", ".venv"}
+MAX_BYTES = 5_000_000
 ARMOR_RE = re.compile(r"-----BEGIN AGE ENCRYPTED FILE-----(.*?)-----END AGE ENCRYPTED FILE-----", re.S)
 ENC_VALUE_RE = re.compile(r"ENC\[AES256_GCM,data:[^\]]*\]")
 LASTMOD_RE = re.compile(r"lastmodified[\"'_\s:=]*[\"']?(\d{4}-\d\d-\d\dT[\d:]+Z)")
@@ -70,9 +78,9 @@ def other_keys(text):
     """Non-age key types in the sops metadata."""
     found = Counter()
     found["pgp"] = len(re.findall(r"(?:^|[\s\"_])fp[\"'\s:=]", text, re.M))
+    found["azure_kv"] = len(re.findall(r"vault_url[\"'\s:=]", text))  # SOPS wraps with RSA-OAEP-256
     found["aws_kms"] = len(set(re.findall(r"arn:aws[\w-]*:kms:[^\s\"',]+", text)))
     found["gcp_kms"] = len(set(re.findall(r"projects/[^\s\"']+/cryptoKeys/[^\s\"',]+", text)))
-    found["azure_kv"] = len(re.findall(r"vault_url[\"'\s:=]", text))
     found["hc_vault"] = len(re.findall(r"vault_address[\"'\s:=]", text))
     return {k: v for k, v in found.items() if v}
 
@@ -91,23 +99,26 @@ def analyse(text):
     by_type = Counter(stanzas)
     classes = Counter(classify(s) for s in stanzas)
     others = other_keys(norm)
-    if classes["classic"] or others.get("pgp"):
+    classic = classes["classic"] + others.get("pgp", 0) + others.get("azure_kv", 0)
+    kms = sum(others.get(k, 0) for k in ("aws_kms", "gcp_kms", "hc_vault"))
+    if classes["unknown"]:
+        verdict = "UNKNOWN"
+    elif classic:
         verdict = "MIXED" if classes["pq"] else "CLASSIC"
     elif classes["pq"]:
-        verdict = "PQ-ONLY"
-    elif others:
-        verdict = "KMS-ONLY"
+        verdict = "PQ+KMS" if kms else "PQ-ONLY"
+    elif kms:
+        verdict = "KMS"
     else:
         verdict = "UNKNOWN"
-    values = set(v for v in ENC_VALUE_RE.findall(text))
+    groups = re.search(r"key_groups|shamir_threshold[\"'\s:=]+[\"']?([2-9]|\d\d)", norm) is not None
+    values = set(ENC_VALUE_RE.findall(text))
     return {"verdict": verdict, "stanzas": dict(by_type), "other_keys": others,
-            "lastmodified": lm.group(1), "_values": values}
+            "lastmodified": lm.group(1), "key_groups": groups, "_values": values}
 
 
 def recipient_kind(r):
-    if r.startswith("age1pq1"):
-        return "pq"
-    if r.startswith("age1tagpq1"):
+    if r.startswith(("age1pq1", "age1tagpq1")):
         return "pq"
     if r.startswith("age1"):
         # bech32 data never contains "1", so a second "1" means a plugin name
@@ -123,10 +134,10 @@ def sops_config_rules(path):
     kinds = Counter(recipient_kind(r) for r in recips)
     pgp = len(set(re.findall(r"\b[0-9A-Fa-f]{40}\b", text)))
     kms = len(set(re.findall(r"arn:aws[\w-]*:kms:[^\s\"',]+|projects/[^\s\"']+/cryptoKeys/[^\s\"',]+", text)))
-    if pgp:
-        kinds["pgp"] = pgp
-    if kms:
-        kinds["kms"] = kms
+    azure = len(re.findall(r"vault\.azure\.net", text))
+    for name, n in (("pgp", pgp), ("kms", kms), ("azure_kv", azure)):
+        if n:
+            kinds[name] = n
     return kinds
 
 
@@ -138,103 +149,118 @@ def walk(root):
 
 
 def scan_tree(root):
-    files, configs = {}, {}
+    files, configs, skipped = {}, {}, {}
     for path in walk(root):
         rel = os.path.relpath(path, root)
         if os.path.basename(path) == ".sops.yaml":
             configs[rel] = dict(sops_config_rules(path))
             continue
         try:
-            if os.path.getsize(path) > 5_000_000:
+            if os.path.getsize(path) > MAX_BYTES:
+                with open(path, "rb") as f:
+                    if b"ENC[AES256_GCM," in f.read(1_000_000):
+                        skipped[rel] = f"larger than {MAX_BYTES} bytes"
                 continue
-            text = open(path, encoding="utf-8", errors="replace").read()
-        except OSError:
+            with open(path, "rb") as f:
+                text = f.read().decode("utf-8", errors="replace")
+        except OSError as e:
+            skipped[rel] = f"unreadable: {e.strerror}"
             continue
         info = analyse(text)
         if info:
             files[rel] = info
-    return files, configs
+    return files, configs, skipped
 
 
 def git(root, *args):
-    return subprocess.run(["git", "-C", root, *args], check=True,
-                          capture_output=True, text=True).stdout
+    return subprocess.run(["git", "-C", root, *args], check=True, capture_output=True).stdout
 
 
-def scan_history(root, head_files):
-    """Every distinct blob of every path that was ever a SOPS file."""
-    log = git(root, "log", "--all", "--no-renames", "--raw", "--no-abbrev", "--format=")
+def scan_history(root, current):
+    """Every distinct blob of every path that was ever a SOPS file, on any ref."""
+    # -z: NUL-separated paths; -m: also list what merges introduced.
+    raw = git(root, "log", "--all", "-m", "--no-renames", "--raw", "-z", "--no-abbrev", "--format=")
     blobs = defaultdict(set)
-    for line in log.splitlines():
-        m = re.match(r"^:\d+ \d+ [0-9a-f]+ ([0-9a-f]+) [AMT]\t(.+)$", line)
-        if m:
-            blobs[m.group(2)].add(m.group(1))
+    parts = raw.split(b"\0")
+    i = 0
+    while i < len(parts) - 1:
+        meta = parts[i].lstrip(b"\n")
+        if meta.startswith(b":"):
+            fields = meta[1:].split(b" ")
+            if len(fields) >= 5 and fields[4][:1] in (b"A", b"M", b"T"):
+                blobs[parts[i + 1].decode("utf-8", errors="replace")].add(fields[3].decode())
+            i += 2
+        else:
+            i += 1
     out = {}
     for path, shas in sorted(blobs.items()):
         versions = []
         for sha in shas:
-            text = git(root, "cat-file", "-p", sha)
-            info = analyse(text)
+            data = git(root, "cat-file", "-p", sha)
+            if b"ENC[AES256_GCM," not in data:
+                continue
+            info = analyse(data.decode("utf-8", errors="replace"))
             if info:
                 versions.append((sha, info))
         if not versions:
             continue
         classic = [(s, i) for s, i in versions if i["verdict"] in ("CLASSIC", "MIXED")]
-        head = head_files.get(path)
-        # Identical ENC[...] strings (same data, IV and tag) can only come from
-        # the same data key, so a classic blob that shares one with HEAD means
-        # HEAD's data key is still wrapped to a classic key somewhere in history.
-        # Absence is weaker evidence: a version where every value changed shares
-        # no ciphertext with HEAD even under the same data key. (sops edit and
-        # sops set keep the ciphertext of values they did not change; checked
-        # with sops 3.13.3.)
-        shared = 0
-        if head:
-            shared = sum(1 for _, i in classic if i["_values"] & head["_values"])
+        now = current.get(path)
+        # Identical ENC[...] strings (same data, IV and tag) are strong evidence
+        # of the same data key: under a different key the chance of a match is
+        # negligible. So a classic version that shares one with the current file
+        # means the current data key is still wrapped to a classic key in
+        # history. A zero is weaker evidence: a version in which every value
+        # changed shares no ciphertext even under the same data key. (sops edit
+        # and sops set keep the ciphertext of values they did not change.)
+        shared = sum(1 for _, i in classic if now and i["_values"] & now["_values"])
         out[path] = {"versions": len(versions), "classic_versions": len(classic),
-                     "head_verdict": head["verdict"] if head else "DELETED",
-                     "classic_versions_sharing_head_ciphertext": shared}
+                     "current_verdict": now["verdict"] if now else "DELETED",
+                     "classic_versions_sharing_current_ciphertext": shared}
     return out
 
 
 def main(argv):
     args = [a for a in argv if not a.startswith("--")]
     root = os.path.abspath(args[0] if args else ".")
-    files, configs = scan_tree(root)
+    files, configs, skipped = scan_tree(root)
     history = scan_history(root, files) if "--history" in argv else None
+    passing = PASSING_WITH_KMS if "--allow-kms" in argv else PASSING
+    bad = sorted(p for p, i in files.items() if i["verdict"] not in passing)
     if "--json" in argv:
         clean = {k: {kk: vv for kk, vv in v.items() if not kk.startswith("_")} for k, v in files.items()}
-        print(json.dumps({"root": root, "files": clean, "sops_configs": configs,
+        print(json.dumps({"root": root, "files": clean, "sops_configs": configs, "skipped": skipped,
                           "history": history}, indent=2, sort_keys=True))
-        if "--strict" in argv and any(i["verdict"] in ("CLASSIC", "MIXED", "UNKNOWN") for i in files.values()):
-            sys.exit(1)
-        return
-    print(f"SOPS files under {os.path.basename(root) or root}: {len(files)}\n")
-    w = max([len(p) for p in files] + [4])
-    print(f"{'file':<{w}}  {'verdict':<8}  {'lastmodified':<20}  wrapped to")
-    for path in sorted(files):
-        i = files[path]
-        parts = [f"{n}x {s}" for s, n in sorted(i["stanzas"].items())]
-        parts += [f"{n}x {k}" for k, n in sorted(i["other_keys"].items())]
-        print(f"{path:<{w}}  {i['verdict']:<8}  {i['lastmodified'] or '-':<20}  {', '.join(parts)}")
-    totals = Counter(i["verdict"] for i in files.values())
-    print("\nfiles by verdict: " + ", ".join(f"{k} {v}" for k, v in sorted(totals.items())))
-    for path, kinds in sorted(configs.items()):
-        print(f"{path}: recipients by kind: " + ", ".join(f"{k} {v}" for k, v in sorted(kinds.items())))
-    if history is not None:
-        print("\ngit history (all refs):")
-        hw = max([len(p) for p in history] + [4])
-        print(f"{'file':<{hw}}  {'HEAD':<8}  versions  classic  classic sharing HEAD ciphertext")
-        for path, h in history.items():
-            print(f"{path:<{hw}}  {h['head_verdict']:<8}  {h['versions']:>8}  {h['classic_versions']:>7}  "
-                  f"{h['classic_versions_sharing_head_ciphertext']:>7}")
-        n = sum(h["classic_versions"] for h in history.values())
-        print(f"\n{n} historical file versions have a data key wrapped to a non-PQ key.")
-    if "--strict" in argv:
-        bad = sorted(p for p, i in files.items() if i["verdict"] in ("CLASSIC", "MIXED", "UNKNOWN"))
-        if bad:
-            print(f"\nstrict: {len(bad)} file(s) not post-quantum: " + ", ".join(bad), file=sys.stderr)
-            sys.exit(1)
+    else:
+        print(f"SOPS files under {os.path.basename(root) or root}: {len(files)}\n")
+        w = max([len(p) for p in files] + [4])
+        print(f"{'file':<{w}}  {'verdict':<8}  {'lastmodified':<20}  wrapped to")
+        for path in sorted(files):
+            i = files[path]
+            parts = [f"{n}x {s}" for s, n in sorted(i["stanzas"].items())]
+            parts += [f"{n}x {k}" for k, n in sorted(i["other_keys"].items())]
+            if i["key_groups"]:
+                parts.append("several key groups: one stanza unwraps only a share")
+            print(f"{path:<{w}}  {i['verdict']:<8}  {i['lastmodified']:<20}  {', '.join(parts)}")
+        totals = Counter(i["verdict"] for i in files.values())
+        print("\nfiles by verdict: " + ", ".join(f"{k} {v}" for k, v in sorted(totals.items())))
+        for path, kinds in sorted(configs.items()):
+            print(f"{path}: recipients by kind: " + ", ".join(f"{k} {v}" for k, v in sorted(kinds.items())))
+        for path, why in sorted(skipped.items()):
+            print(f"skipped {path}: {why}")
+        if history is not None:
+            print("\ngit history (all refs):")
+            hw = max([len(p) for p in history] + [4])
+            print(f"{'file':<{hw}}  {'now':<8}  versions  classic  classic sharing current ciphertext")
+            for path, h in history.items():
+                print(f"{path:<{hw}}  {h['current_verdict']:<8}  {h['versions']:>8}  {h['classic_versions']:>7}  "
+                      f"{h['classic_versions_sharing_current_ciphertext']:>7}")
+            n = sum(h["classic_versions"] for h in history.values())
+            print(f"\n{n} file versions in git history have a data key wrapped to a non-PQ key.")
+    if "--strict" in argv and (bad or skipped):
+        print(f"\nstrict: {len(bad)} file(s) not post-quantum, {len(skipped)} skipped: "
+              + ", ".join(bad + sorted(skipped)), file=sys.stderr)
+        sys.exit(1)
 
 
 if __name__ == "__main__":

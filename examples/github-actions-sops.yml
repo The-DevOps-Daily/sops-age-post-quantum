@@ -1,12 +1,15 @@
-# Decrypt SOPS secrets in CI with a post-quantum age identity, and refuse to
-# merge a secrets file that is still wrapped to a classic key.
+# Decrypt SOPS secrets in CI with a post-quantum age identity, and fail on any
+# secrets file that is still wrapped to a classic key. To block merges, make the
+# "secrets" job a required status check in your branch protection rules.
 #
 # During the migration the SOPS_AGE_KEY secret can hold both identities, one per
-# line. sops 3.12.0+ reads both. sops 3.11.0 and older fail on the whole secret
+# line. sops 3.12.1+ reads both. sops 3.11.0 (tested) fails on the whole secret
 # as soon as it contains an AGE-SECRET-KEY-PQ-1 line, including for files that
 # are still X25519 only, so upgrade sops in CI before you add the PQ identity.
-name: deploy
-on: push
+name: secrets
+on:
+  push:
+  pull_request:
 permissions:
   contents: read
 jobs:
@@ -14,15 +17,17 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-      - name: Install sops 3.13.3 (needs 3.12.0+ for age1pq1 keys)
+      - name: Install sops 3.13.3 (needs 3.12.1+ for age1pq1 keys)
         run: |
           curl -fsSLo sops https://github.com/getsops/sops/releases/download/v3.13.3/sops-v3.13.3.linux.amd64
           curl -fsSLo sums.txt https://github.com/getsops/sops/releases/download/v3.13.3/sops-v3.13.3.checksums.txt
           grep ' sops-v3.13.3.linux.amd64$' sums.txt | sed 's/sops-v3.13.3.linux.amd64/sops/' | sha256sum -c -
           sudo install -m 0755 sops /usr/local/bin/sops
       - name: Every secrets file must be post-quantum
+        # copy scripts/01-inventory.py from github.com/The-DevOps-Daily/sops-age-post-quantum
         run: python3 scripts/01-inventory.py . --strict
       - name: Decrypt
+        if: github.event_name == 'push'
         env:
           SOPS_AGE_KEY: ${{ secrets.SOPS_AGE_KEY }}
         run: sops decrypt secrets/app.yaml > /dev/null

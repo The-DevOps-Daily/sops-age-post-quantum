@@ -1,5 +1,5 @@
-# compat run 2026-12-03T12:35:39Z on aarch64
-# scripts sha256: 277c5d942a56146b
+# compat run 2026-12-03T12:49:06Z on aarch64
+# scripts sha256: f5e4e7d41d920cb3
 # age-1.3.1: v1.3.1
 # age-1.4.0: v1.4.0
 # age-keygen-1.3.1: v1.3.1
@@ -17,97 +17,124 @@ PQ identity chars:      77
 age-keygen 1.4.0 default prefix: AGE-SECRET-KEY-PQ-1
 
 ## age 1.4.0 encrypts to X25519 with a warning
-expected rc=0, got rc=0 [ok]
+expected rc=0 and output with "could be decrypted by a future quantum computer", got rc=0 [ok]
 age: warning: the encrypted file could be decrypted by a future quantum computer, see https://age-encryption.org/pq-warning
 
 ## age 1.4.0 AGE_PQC_REQUIRED=YES refuses X25519
-expected rc=1, got rc=1 [ok]
+expected rc=1 and output with "refusing to encrypt to recipients that are not post-quantum", got rc=1 [ok]
 age: error: refusing to encrypt to recipients that are not post-quantum
 age: hint: the following recipient is not post-quantum, and relies only on Elliptic Curve Cryptography
-age: hint:     age1kzsnwhtq...
+age: hint:     age18q0euxfm...
 age: hint: see https://age-encryption.org/pq-warning for further guidance
 age: hint: force anyway with AGE_PQC_REQUIRED=ALLOW_INSECURE
 age: report unexpected or unhelpful errors at https://filippo.io/age/report
 
 ## age 1.4.0 refuses one file to X25519 + PQ
-expected rc=1, got rc=1 [ok]
+expected rc=1 and output with "can't mix post-quantum and classic recipients", got rc=1 [ok]
 age: error: incompatible recipients: can't mix post-quantum and classic recipients, or the file would be vulnerable to quantum computers
 age: report unexpected or unhelpful errors at https://filippo.io/age/report
 
 ## age 1.4.0 decrypts an X25519 file with a warning
-expected rc=0, got rc=0 [ok]
+expected rc=0 and output with "could be decrypted by a future quantum computer", got rc=0 [ok]
 age: warning: the encrypted file could be decrypted by a future quantum computer, see https://age-encryption.org/pq-warning
 
 ## age 1.3.1 decrypts a PQ file from 1.4.0
-expected rc=0, got rc=0 [ok]
-
+expected rc=0 and output with "password: 9f2c1e7a4b8d6f03c5e1a9b7d2f4c8e6", got rc=0 [ok]
+# A typical app secrets file: 20 values, all fake.
+database:
+  host: db.internal.example
+  port: "5432"
+  user: app
+  password: 9f2c1e7a4b8d6f03c5e1a9b7d2f4c8e6
+  replica_password: 41d7b9e3c6a2f8d5b1e7c3a9f6d2b8e4
+redis_url: rediss://default:7c3e9a1f5b2d8c6e4a7f1b3d9e5c2a8f@redis.internal.example:6380
+stripe:
+  secret_key: sk_test_51Hx9EXAMPLEEXAMPLEEXAMPLEEXAMPLEEXAMPLE00aBcDeF
+  webhook_secret: whsec_EXAMPLEexampleEXAMPLEexample01
+smtp:
+  username: apikey
+  password: SG.EXAMPLE.example-EXAMPLE-example-EXAMPLE
 
 ## sops 3.13.3 encrypts to a PQ recipient
-expected rc=0, got rc=0 [ok]
+expected rc=0 and output with "EMPTY", got rc=0 [ok]
 
 
 ## sops 3.13.3 decrypts it with the PQ identity
-expected rc=0, got rc=0 [ok]
-
+expected rc=0 and output with "app", got rc=0 [ok]
+app
 
 ## sops 3.13.3 encrypts to X25519 with no warning (stderr shown)
-expected rc=0, got rc=0 [ok]
+expected rc=0 and output with "EMPTY", got rc=0 [ok]
 
 
 ## sops 3.13.3 accepts X25519 + PQ in one file (mixed)
-expected rc=0, got rc=0 [ok]
+expected rc=0 and output with "EMPTY", got rc=0 [ok]
 
 
 ## inventory reads the mixed file
-expected rc=0, got rc=0 [ok]
+expected rc=0 and output with "mixed.sops.yaml  MIXED", got rc=0 [ok]
 SOPS files under compat: 3
 
 file             verdict   lastmodified          wrapped to
-mixed.sops.yaml  MIXED     2026-12-03T12:35:40Z  1x X25519, 1x mlkem768x25519
-pq.sops.yaml     PQ-ONLY   2026-12-03T12:35:40Z  1x mlkem768x25519
-x.sops.yaml      CLASSIC   2026-12-03T12:35:40Z  1x X25519
+mixed.sops.yaml  MIXED     2026-12-03T12:49:07Z  1x X25519, 1x mlkem768x25519
+pq.sops.yaml     PQ-ONLY   2026-12-03T12:49:07Z  1x mlkem768x25519
+x.sops.yaml      CLASSIC   2026-12-03T12:49:07Z  1x X25519
 
 files by verdict: CLASSIC 1, MIXED 1, PQ-ONLY 1
 
 ## inventory classifies every store format
-expected rc=0, got rc=0 [ok]
+expected rc=0 and output with "a.bin", got rc=0 [ok]
 {'a.bin': 'PQ-ONLY', 'a.env': 'MIXED', 'a.ini': 'MIXED', 'a.json': 'PQ-ONLY', 'ssh.yaml': 'CLASSIC'}
 
+## inventory flags several key groups
+expected rc=0 and output with "several key groups", got rc=0 [ok]
+SOPS files under kg: 1
+
+file    verdict   lastmodified          wrapped to
+s.yaml  MIXED     2026-12-03T12:49:08Z  1x X25519, 1x mlkem768x25519, several key groups: one stanza unwraps only a share
+
+files by verdict: MIXED 1
+.sops.yaml: recipients by kind: classic 1, pq 1
+
 ## sops 3.13.3 rotate --rm-age drops X25519 in one step
-expected rc=0, got rc=0 [ok]
+expected rc=0 and output with "PQ-ONLY 1", got rc=0 [ok]
 SOPS files under rm: 1
 
 file    verdict   lastmodified          wrapped to
-m.yaml  PQ-ONLY   2026-12-03T12:35:41Z  1x mlkem768x25519
+m.yaml  PQ-ONLY   2026-12-03T12:49:08Z  1x mlkem768x25519
 
 files by verdict: PQ-ONLY 1
 
-## sops 3.13.3 reads a key file with X25519 + PQ identities
-expected rc=0, got rc=0 [ok]
+## sops 3.13.3 edit and set keep the ciphertext of untouched values
+expected rc=0 and output with "changed ENC values: edit 2, set 2", got rc=0 [ok]
+values: 22, changed ENC values: edit 2, set 2 (the edited value and the mac)
 
+## sops 3.13.3 reads a key file with X25519 + PQ identities
+expected rc=0 and output with "app", got rc=0 [ok]
+app
 
 ## sops 3.13.3 reads SOPS_AGE_KEY with both identities
-expected rc=0, got rc=0 [ok]
-
+expected rc=0 and output with "app", got rc=0 [ok]
+app
 
 ## sops 3.12.1 encrypts to a PQ recipient
-expected rc=0, got rc=0 [ok]
+expected rc=0 and output with "EMPTY", got rc=0 [ok]
 
 
 ## sops 3.12.1 decrypts a PQ file from sops 3.13.3
-expected rc=0, got rc=0 [ok]
-
+expected rc=0 and output with "app", got rc=0 [ok]
+app
 
 ## sops 3.11.0 cannot encrypt to a PQ recipient (no plugin)
-expected rc=nonzero, got rc=1 [ok]
-Could not generate data key: [failed to encrypt new data key with master key "age1pq1s44n09rn...": failed to create writer for encrypting sops data key with age: failed to wrap key for recipient #0: pq plugin: couldn't start plugin: exec: "age-plugin-pq": executable file not found in $PATH]
+expected rc=nonzero and output with ""age-plugin-pq": executable file not found", got rc=1 [ok]
+Could not generate data key: [failed to encrypt new data key with master key "age1pq14vwgpjt4...": failed to create writer for encrypting sops data key with age: failed to wrap key for recipient #0: pq plugin: couldn't start plugin: exec: "age-plugin-pq": executable file not found in $PATH]
 
 ## sops 3.11.0 cannot decrypt a PQ file with the native identity
-expected rc=nonzero, got rc=128 [ok]
+expected rc=nonzero and output with "unknown identity type", got rc=128 [ok]
 Failed to get the data key required to decrypt the SOPS file.
 
 Group 0: FAILED
-  age1pq1s44n09rn...: FAILED
+  age1pq14vwgpjt4...: FAILED
     - | failed to load age identities. Errors while loading age
       | identities: failed to parse 'SOPS_AGE_KEY_FILE' age
       | identities: unknown identity type. Did not find keys in
@@ -120,23 +147,23 @@ Recovery failed because no master key was able to decrypt the file. In
 order for SOPS to recover the file, at least one key has to be successful,
 
 ## sops 3.11.0 decrypts the mixed file with the X25519 identity
-expected rc=0, got rc=0 [ok]
-
+expected rc=0 and output with "app", got rc=0 [ok]
+app
 
 ## sops 3.11.0 edits a value in the mixed file
-expected rc=0, got rc=0 [ok]
+expected rc=0 and output with "changed", got rc=0 [ok]
 changed
 
 ## sops 3.11.0 rotates the data key of the mixed file
-expected rc=nonzero, got rc=1 [ok]
-Could not generate data key: [failed to encrypt new data key with master key "age1pq1s44n09rn...": failed to create writer for encrypting sops data key with age: failed to wrap key for recipient #0: pq plugin: couldn't start plugin: exec: "age-plugin-pq": executable file not found in $PATH]
+expected rc=nonzero and output with ""age-plugin-pq": executable file not found", got rc=1 [ok]
+Could not generate data key: [failed to encrypt new data key with master key "age1pq14vwgpjt4...": failed to create writer for encrypting sops data key with age: failed to wrap key for recipient #0: pq plugin: couldn't start plugin: exec: "age-plugin-pq": executable file not found in $PATH]
 
 ## sops 3.11.0 fails on an X25519 file once the key file also holds a PQ identity
-expected rc=nonzero, got rc=128 [ok]
+expected rc=nonzero and output with "unknown identity type", got rc=128 [ok]
 Failed to get the data key required to decrypt the SOPS file.
 
 Group 0: FAILED
-  age1kzsnwhtq...: FAILED
+  age18q0euxfm...: FAILED
     - | failed to load age identities. Errors while loading age
       | identities: failed to parse 'SOPS_AGE_KEY_FILE' age
       | identities: unknown identity type. Did not find keys in
@@ -149,11 +176,11 @@ Recovery failed because no master key was able to decrypt the file. In
 order for SOPS to recover the file, at least one key has to be successful,
 
 ## sops 3.11.0 fails the same way when SOPS_AGE_KEY holds both identities
-expected rc=nonzero, got rc=128 [ok]
+expected rc=nonzero and output with "unknown identity type", got rc=128 [ok]
 Failed to get the data key required to decrypt the SOPS file.
 
 Group 0: FAILED
-  age1kzsnwhtq...: FAILED
+  age18q0euxfm...: FAILED
     - | failed to load age identities. Errors while loading age
       | identities: failed to parse 'SOPS_AGE_KEY' age identities:
       | unknown identity type. Did not find keys in locations
@@ -165,12 +192,16 @@ Group 0: FAILED
 Recovery failed because no master key was able to decrypt the file. In
 order for SOPS to recover the file, at least one key has to be successful,
 
+## sops 3.11.0 still decrypts when another source holds the X25519 key
+expected rc=0 and output with "app", got rc=0 [ok]
+app
+
 ## sops 3.11.0 + age-plugin-pq still cannot read the native PQ identity
-expected rc=nonzero, got rc=128 [ok]
+expected rc=nonzero and output with "unknown identity type", got rc=128 [ok]
 Failed to get the data key required to decrypt the SOPS file.
 
 Group 0: FAILED
-  age1pq1s44n09rn...: FAILED
+  age1pq14vwgpjt4...: FAILED
     - | failed to load age identities. Errors while loading age
       | identities: failed to parse 'SOPS_AGE_KEY_FILE' age
       | identities: unknown identity type. Did not find keys in
@@ -183,13 +214,13 @@ Recovery failed because no master key was able to decrypt the file. In
 order for SOPS to recover the file, at least one key has to be successful,
 
 ## sops 3.11.0 + age-plugin-pq encrypts to a PQ recipient
-expected rc=0, got rc=0 [ok]
+expected rc=0 and output with "EMPTY", got rc=0 [ok]
 
 
 ## sops 3.11.0 + plugin identity decrypts a file from sops 3.13.3
-expected rc=0, got rc=0 [ok]
-
+expected rc=0 and output with "app", got rc=0 [ok]
+app
 
 ## sops 3.13.3 decrypts the file sops 3.11.0 + plugin wrote
-expected rc=0, got rc=0 [ok]
-
+expected rc=0 and output with "app", got rc=0 [ok]
+app

@@ -18,8 +18,9 @@ INV="python3 $ROOT/scripts/01-inventory.py"
 WORK=$ROOT/.work/rotate
 OUT=$ROOT/results/rotate-demo.txt
 rm -rf "$WORK" && mkdir -p "$WORK/keys" "$WORK/repo"
-export HOME=$WORK
-unset SOPS_AGE_KEY SOPS_AGE_KEY_FILE SOPS_AGE_KEY_CMD SOPS_AGE_RECIPIENTS
+export HOME=$WORK XDG_CONFIG_HOME=$WORK/.config
+unset SOPS_AGE_KEY SOPS_AGE_KEY_FILE SOPS_AGE_KEY_CMD SOPS_AGE_RECIPIENTS SOPS_AGE_SSH_PRIVATE_KEY_FILE SOPS_AGE_SSH_PRIVATE_KEY_CMD
+fail() { echo "INVARIANT FAILED: $*"; exit 1; }
 exec > >(sed -E -e "s#$WORK#\$WORK#g" -e 's/(age1pq1[a-z0-9]{8})[a-z0-9]{20,}/\1.../g' | tee "$OUT") 2>&1
 
 step() { printf '\n=== %s\n' "$*"; }
@@ -30,7 +31,7 @@ rules() {  # rules KEYNAME... -> .sops.yaml with one rule for secrets/
     for k in "$@"; do echo "      - $(pub "$k")"; done; } > .sops.yaml
 }
 # data_key FILE REV STANZA KEY: unwrap the sops data key of FILE at REV from its
-# STANZA-type age block with KEY, print a short hash of it (never the key).
+# STANZA-type age block with KEY, print its sha256 (never the key).
 data_key() {
   local d; d=$(mktemp -d -p "$WORK")
   git show "$2:$1" | python3 -c '
@@ -50,7 +51,7 @@ for body in re.findall(r"-----BEGIN AGE ENCRYPTED FILE-----(.*?)-----END AGE ENC
     if AGE_PQC_WARNINGS=SILENCE_I_KNOW_ITS_NOT_SAFE "$B/age-1.4.0" -d -i "$WORK/keys/$4.key" -o "$d/key" "$f" 2>/dev/null; then key=$d/key; break; fi
   done
   [ -n "$key" ] && [ "$(wc -c < "$key")" = 32 ] || { echo "data_key: no 32-byte key unwrapped" >&2; rm -rf "$d"; return 1; }
-  sha256sum "$key" | cut -c1-12
+  sha256sum "$key" | cut -d' ' -f1
   rm -rf "$d"
 }
 
@@ -80,11 +81,11 @@ for f in secrets/*; do as alice-x25519 "$SOPS" updatekeys -y "$f" 2>&1 | grep -v
 git add -A && git commit -qm "add post-quantum recipients" && echo "commit: mixed"
 git show --stat --format= HEAD | tail -1
 $INV .
-as ci-x25519 "$SOPS" decrypt --extract '["database"]["user"]' secrets/app.yaml >/dev/null && echo "ci X25519 key still decrypts: yes"
-as ci-pq "$SOPS" decrypt --extract '["database"]["user"]' secrets/app.yaml >/dev/null && echo "ci PQ key decrypts: yes"
+[ "$(as ci-x25519 "$SOPS" decrypt --extract '["database"]["user"]' secrets/app.yaml)" = app ] && echo "ci X25519 key still decrypts: yes" || fail "ci X25519 key"
+[ "$(as ci-pq "$SOPS" decrypt --extract '["database"]["user"]' secrets/app.yaml)" = app ] && echo "ci PQ key decrypts: yes" || fail "ci PQ key"
 
 step "2. CI switches its secret to the PQ identity only"
-for f in secrets/*; do as ci-pq "$SOPS" decrypt "$f" >/dev/null && echo "ci-pq decrypts $f"; done
+for f in secrets/*; do as ci-pq "$SOPS" decrypt "$f" >/dev/null || fail "ci-pq on $f"; echo "ci-pq decrypts $f"; done
 
 step "3. drop the X25519 recipients, sops updatekeys"
 rules alice-pq ci-pq
@@ -95,18 +96,21 @@ echo
 k_old=$(data_key secrets/app.yaml HEAD~1 X25519 ci-x25519)
 k_new=$(data_key secrets/app.yaml HEAD mlkem768x25519 ci-pq)
 echo "data key of secrets/app.yaml, short sha256:"
-echo "  unwrapped from the X25519 stanza at HEAD~1 with ci-x25519: $k_old"
-echo "  unwrapped from the PQ stanza at HEAD with ci-pq:           $k_new"
-[ "$k_old" = "$k_new" ] && echo "  same data key: updatekeys re-wrapped it, it did not replace it" || echo "  different data keys"
-if as ci-x25519 "$SOPS" decrypt secrets/app.yaml >/dev/null 2>&1; then echo "old X25519 key decrypts HEAD directly: yes"; else echo "old X25519 key decrypts HEAD directly: no"; fi
+echo "  unwrapped from the X25519 stanza at HEAD~1 with ci-x25519: ${k_old:0:12}"
+echo "  unwrapped from the PQ stanza at HEAD with ci-pq:           ${k_new:0:12}"
+[ "$k_old" = "$k_new" ] || fail "expected updatekeys to keep the data key"
+echo "  same data key: updatekeys re-wrapped it, it did not replace it"
+if as ci-x25519 "$SOPS" decrypt secrets/app.yaml >/dev/null 2>&1; then fail "old X25519 key still decrypts HEAD"; fi
+echo "old X25519 key decrypts HEAD directly: no"
 
 step "4. sops rotate: new data key, values re-encrypted"
 for f in secrets/*; do as alice-pq "$SOPS" rotate -i "$f"; done
 git add -A && git commit -qm "rotate data keys" && echo "commit: rotated"
 git show --stat --format= HEAD | tail -1
 k_rot=$(data_key secrets/app.yaml HEAD mlkem768x25519 ci-pq)
-echo "data key of secrets/app.yaml at HEAD, short sha256: $k_rot"
-[ "$k_rot" != "$k_new" ] && echo "  new data key: nothing in history unwraps it" || echo "  UNCHANGED data key"
+echo "data key of secrets/app.yaml at HEAD, short sha256: ${k_rot:0:12}"
+[ "$k_rot" != "$k_new" ] || fail "sops rotate kept the data key"
+echo "  new data key: nothing in history unwraps it"
 $INV . --history
 
 step "5. what the old X25519 key still opens in git history"
@@ -125,16 +129,17 @@ old, new = dict(leaves(json.load(open(sys.argv[1])))), dict(leaves(json.load(ope
 same = [k for k in new if old.get(k) == new[k]]
 print(f"values in HEAD~2 readable with the old X25519 key: {len(old)}")
 print(f"of the {len(new)} values at HEAD, identical to that old copy: {len(same)}")
+sys.exit(0 if len(old) == 20 and len(same) == 20 else 1)
 PY
 rm -f "$WORK/old.yaml" "$WORK/old.json" "$WORK/new.json"
 
 step "6. rollback: revert the last two commits, decrypt with the old CI key"
 git revert --no-edit HEAD HEAD~1 >/dev/null && echo "reverted 'rotate data keys' and 'drop X25519 recipients'"
-for f in secrets/*; do as ci-x25519 "$SOPS" decrypt "$f" >/dev/null && echo "ci-x25519 decrypts $f again"; done
+for f in secrets/*; do as ci-x25519 "$SOPS" decrypt "$f" >/dev/null || fail "rollback: ci-x25519 on $f"; echo "ci-x25519 decrypts $f again"; done
 $INV . | sed -n '3,6p'
 step "6b. roll forward: revert the reverts"
 git revert --no-edit HEAD HEAD~1 >/dev/null && echo "re-applied"
-for f in secrets/*; do as ci-pq "$SOPS" decrypt "$f" >/dev/null && echo "ci-pq decrypts $f"; done
+for f in secrets/*; do as ci-pq "$SOPS" decrypt "$f" >/dev/null || fail "roll forward: ci-pq on $f"; echo "ci-pq decrypts $f"; done
 $INV . | sed -n '3,6p'
 echo
 git log --format='%h %s' | cat

@@ -1,4 +1,4 @@
-# Bench summary (stamp b2475524dc8f11cd)
+# Bench summary (stamp 493c500d77521368)
 
 Host: Raspberry Pi 4 Model B Rev 1.1, 4 CPUs, kernel 6.12.115+rpt-rpi-v8. sops 3.13.3, age v1.4.0. 30 timed runs per cell after 3 warm-up rounds, X25519 and PQ interleaved. Fixture: 1114 bytes, 20 values.
 
@@ -24,16 +24,16 @@ Host: Raspberry Pi 4 Model B Rev 1.1, 4 CPUs, kernel 6.12.115+rpt-rpi-v8. sops 3
 
 | recipients | operation | X25519 median (p25-p75) | PQ median (p25-p75) | PQ - X25519 median |
 |---:|---|---:|---:|---:|
-| 1 | encrypt | 60 (59-65) | 61 (60-64) | +1 |
-| 1 | decrypt-first | 54 (53-57) | 56 (54-57) | +2 |
-| 5 | encrypt | 66 (66-69) | 76 (75-85) | +10 |
-| 5 | decrypt-first | 55 (54-59) | 58 (56-59) | +3 |
-| 5 | decrypt-last | 63 (61-67) | 65 (63-72) | +2 |
-| 20 | encrypt | 98 (95-101) | 128 (126-134) | +30 |
-| 20 | decrypt-first | 57 (55-60) | 69 (67-72) | +12 |
-| 20 | decrypt-last | 89 (87-91) | 102 (100-106) | +13 |
-| 50 | encrypt | 153 (152-157) | 225 (222-229) | +72 |
-| 50 | decrypt-first | 60 (59-65) | 89 (87-96) | +28 |
-| 50 | decrypt-last | 143 (140-150) | 172 (169-180) | +30 |
+| 1 | encrypt | 59 (58-61) | 62 (60-62) | +3 |
+| 1 | decrypt-first | 54 (53-57) | 54 (54-57) | +0 |
+| 5 | encrypt | 66 (65-69) | 76 (74-79) | +9 |
+| 5 | decrypt-first | 54 (54-56) | 57 (57-60) | +3 |
+| 5 | decrypt-last | 60 (60-64) | 66 (63-69) | +6 |
+| 20 | encrypt | 97 (95-99) | 126 (124-131) | +30 |
+| 20 | decrypt-first | 56 (55-58) | 67 (66-69) | +11 |
+| 20 | decrypt-last | 87 (86-91) | 102 (100-105) | +14 |
+| 50 | encrypt | 153 (150-156) | 222 (220-228) | +69 |
+| 50 | decrypt-first | 59 (59-64) | 87 (85-90) | +28 |
+| 50 | decrypt-last | 141 (139-146) | 170 (167-173) | +29 |
 
-Floor: `sops --version` (no crypto) median 41 ms (p25-p75 40-46).
+Floor: `sops --version` (no crypto) median 40 ms (p25-p75 39-42).
