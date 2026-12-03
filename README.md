@@ -3,7 +3,7 @@
 ```bash
 scripts/00-install.sh                       # age 1.3.1 + 1.4.0, sops 3.11.0, 3.12.1 + 3.13.3 into ./bin, checksums verified
 python3 scripts/01-inventory.py /path/to/your/repo --history   # which SOPS files are wrapped to non-PQ keys, now and in git history
-scripts/02-compat.sh                        # 25 cases: what works and what breaks with age1pq1 keys
+scripts/02-compat.sh                        # 27 cases: what works and what breaks with age1pq1 keys
 python3 scripts/03-bench.py --reps 30       # size and time, X25519 vs ML-KEM-768 hybrid, 1 to 50 recipients
 python3 scripts/05-summarise.py             # results/bench.md
 scripts/04-rotate-demo.sh                   # the migration runbook on a throwaway git repo, with rollback

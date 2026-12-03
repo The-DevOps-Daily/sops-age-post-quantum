@@ -107,6 +107,8 @@ case_ "sops 3.11.0 decrypts the mixed file with the X25519 identity" 0 -- sh -c 
 case_ "sops 3.11.0 edits a value in the mixed file" 0 -- sh -c "cp mixed.sops.yaml m311.yaml && SOPS_AGE_KEY_FILE=x.key '$B/sops-3.11.0' set m311.yaml '[\"session_secret\"]' '\"changed\"' && SOPS_AGE_KEY_FILE=pq.key '$B/sops-3.13.3' decrypt --extract '[\"session_secret\"]' m311.yaml"
 case_ "sops 3.11.0 rotates the data key of the mixed file" nonzero -- sh -c "cp mixed.sops.yaml r311.yaml && SOPS_AGE_KEY_FILE=x.key '$B/sops-3.11.0' rotate -i r311.yaml"
 case_ "sops 3.11.0 fails on an X25519 file once the key file also holds a PQ identity" nonzero -- sh -c "SOPS_AGE_KEY_FILE=both.key '$B/sops-3.11.0' decrypt x.sops.yaml >/dev/null"
+case_ "sops 3.11.0 fails the same way when SOPS_AGE_KEY holds both identities" nonzero -- sh -c "SOPS_AGE_KEY=\"\$(cat both.key)\" '$B/sops-3.11.0' decrypt x.sops.yaml >/dev/null"
+case_ "sops 3.11.0 + age-plugin-pq still cannot read the native PQ identity" nonzero -- sh -c "PATH=$WORK/plugin-bin:\$PATH SOPS_AGE_KEY_FILE=pq.key '$B/sops-3.11.0' decrypt pq.sops.yaml >/dev/null"
 case_ "sops 3.11.0 + age-plugin-pq encrypts to a PQ recipient" 0 -- sh -c "PATH=$WORK/plugin-bin:\$PATH '$B/sops-3.11.0' encrypt --age '$PQ' plain.yaml > pq311.sops.yaml"
 case_ "sops 3.11.0 + plugin identity decrypts a file from sops 3.13.3" 0 -- sh -c "PATH=$WORK/plugin-bin:\$PATH SOPS_AGE_KEY_FILE=pq-plugin.key '$B/sops-3.11.0' decrypt pq.sops.yaml >/dev/null"
 case_ "sops 3.13.3 decrypts the file sops 3.11.0 + plugin wrote" 0 -- sh -c "SOPS_AGE_KEY_FILE=pq.key '$B/sops-3.13.3' decrypt pq311.sops.yaml >/dev/null"
