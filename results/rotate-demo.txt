@@ -9,9 +9,9 @@ commit: an ordinary edit
 SOPS files under repo: 3
 
 file              verdict   lastmodified          wrapped to
-secrets/app.env   CLASSIC   2026-12-03T12:29:06Z  2x X25519
-secrets/app.json  CLASSIC   2026-12-03T12:29:06Z  2x X25519
-secrets/app.yaml  CLASSIC   2026-12-03T12:29:06Z  2x X25519
+secrets/app.env   CLASSIC   2026-12-03T12:33:02Z  2x X25519
+secrets/app.json  CLASSIC   2026-12-03T12:33:02Z  2x X25519
+secrets/app.yaml  CLASSIC   2026-12-03T12:33:02Z  2x X25519
 
 files by verdict: CLASSIC 3
 .sops.yaml: recipients by kind: classic 2
@@ -19,33 +19,33 @@ files by verdict: CLASSIC 3
 === 1. add PQ recipients next to the X25519 ones, then sops updatekeys
 The following changes will be made to the file's groups:
 Group 1
-    age1tcj80vt7hp37ta975975mw4zv6v7qhr8wwt30fcsdfh0fnl3wu0qsn6mv5
-    age1nfrx4n5ejlapf6xluta3dwayj20yslwwy7vn7zthv3v0ud0qgg0q8y0lla
-+++ age1pq1g94hakv5...
-+++ age1pq1wydvyz4t...
-2026/12/03 14:29:06 File $WORK/repo/secrets/app.env synced with new keys
+    age17x7pmj659vzhe7jj9whlmstgxpyckkt7p4szqrsg28qaczje7pvsrtjjv0
+    age177t5qeflpt9ynemqew687z3knlf4k38tlskrrdh28guv3ds0yu9q6x8gh4
++++ age1pq126rs28hv...
++++ age1pq1r4cnjq3y...
+2026/12/03 14:33:02 File $WORK/repo/secrets/app.env synced with new keys
 The following changes will be made to the file's groups:
 Group 1
-    age1tcj80vt7hp37ta975975mw4zv6v7qhr8wwt30fcsdfh0fnl3wu0qsn6mv5
-    age1nfrx4n5ejlapf6xluta3dwayj20yslwwy7vn7zthv3v0ud0qgg0q8y0lla
-+++ age1pq1g94hakv5...
-+++ age1pq1wydvyz4t...
-2026/12/03 14:29:06 File $WORK/repo/secrets/app.json synced with new keys
+    age17x7pmj659vzhe7jj9whlmstgxpyckkt7p4szqrsg28qaczje7pvsrtjjv0
+    age177t5qeflpt9ynemqew687z3knlf4k38tlskrrdh28guv3ds0yu9q6x8gh4
++++ age1pq126rs28hv...
++++ age1pq1r4cnjq3y...
+2026/12/03 14:33:03 File $WORK/repo/secrets/app.json synced with new keys
 The following changes will be made to the file's groups:
 Group 1
-    age1tcj80vt7hp37ta975975mw4zv6v7qhr8wwt30fcsdfh0fnl3wu0qsn6mv5
-    age1nfrx4n5ejlapf6xluta3dwayj20yslwwy7vn7zthv3v0ud0qgg0q8y0lla
-+++ age1pq1g94hakv5...
-+++ age1pq1wydvyz4t...
-2026/12/03 14:29:07 File $WORK/repo/secrets/app.yaml synced with new keys
+    age17x7pmj659vzhe7jj9whlmstgxpyckkt7p4szqrsg28qaczje7pvsrtjjv0
+    age177t5qeflpt9ynemqew687z3knlf4k38tlskrrdh28guv3ds0yu9q6x8gh4
++++ age1pq126rs28hv...
++++ age1pq1r4cnjq3y...
+2026/12/03 14:33:03 File $WORK/repo/secrets/app.yaml synced with new keys
 commit: mixed
  4 files changed, 108 insertions(+), 14 deletions(-)
 SOPS files under repo: 3
 
 file              verdict   lastmodified          wrapped to
-secrets/app.env   MIXED     2026-12-03T12:29:06Z  2x X25519, 2x mlkem768x25519
-secrets/app.json  MIXED     2026-12-03T12:29:06Z  2x X25519, 2x mlkem768x25519
-secrets/app.yaml  MIXED     2026-12-03T12:29:06Z  2x X25519, 2x mlkem768x25519
+secrets/app.env   MIXED     2026-12-03T12:33:02Z  2x X25519, 2x mlkem768x25519
+secrets/app.json  MIXED     2026-12-03T12:33:02Z  2x X25519, 2x mlkem768x25519
+secrets/app.yaml  MIXED     2026-12-03T12:33:02Z  2x X25519, 2x mlkem768x25519
 
 files by verdict: MIXED 3
 .sops.yaml: recipients by kind: classic 2, pq 2
@@ -60,32 +60,32 @@ ci-pq decrypts secrets/app.yaml
 === 3. drop the X25519 recipients, sops updatekeys
 The following changes will be made to the file's groups:
 Group 1
-    age1pq1g94hakv5...
-    age1pq1wydvyz4t...
---- age1tcj80vt7hp37ta975975mw4zv6v7qhr8wwt30fcsdfh0fnl3wu0qsn6mv5
---- age1nfrx4n5ejlapf6xluta3dwayj20yslwwy7vn7zthv3v0ud0qgg0q8y0lla
-2026/12/03 14:29:07 File $WORK/repo/secrets/app.env synced with new keys
+    age1pq126rs28hv...
+    age1pq1r4cnjq3y...
+--- age17x7pmj659vzhe7jj9whlmstgxpyckkt7p4szqrsg28qaczje7pvsrtjjv0
+--- age177t5qeflpt9ynemqew687z3knlf4k38tlskrrdh28guv3ds0yu9q6x8gh4
+2026/12/03 14:33:03 File $WORK/repo/secrets/app.env synced with new keys
 The following changes will be made to the file's groups:
 Group 1
-    age1pq1g94hakv5...
-    age1pq1wydvyz4t...
---- age1tcj80vt7hp37ta975975mw4zv6v7qhr8wwt30fcsdfh0fnl3wu0qsn6mv5
---- age1nfrx4n5ejlapf6xluta3dwayj20yslwwy7vn7zthv3v0ud0qgg0q8y0lla
-2026/12/03 14:29:07 File $WORK/repo/secrets/app.json synced with new keys
+    age1pq126rs28hv...
+    age1pq1r4cnjq3y...
+--- age17x7pmj659vzhe7jj9whlmstgxpyckkt7p4szqrsg28qaczje7pvsrtjjv0
+--- age177t5qeflpt9ynemqew687z3knlf4k38tlskrrdh28guv3ds0yu9q6x8gh4
+2026/12/03 14:33:03 File $WORK/repo/secrets/app.json synced with new keys
 The following changes will be made to the file's groups:
 Group 1
-    age1pq1g94hakv5...
-    age1pq1wydvyz4t...
---- age1tcj80vt7hp37ta975975mw4zv6v7qhr8wwt30fcsdfh0fnl3wu0qsn6mv5
---- age1nfrx4n5ejlapf6xluta3dwayj20yslwwy7vn7zthv3v0ud0qgg0q8y0lla
-2026/12/03 14:29:07 File $WORK/repo/secrets/app.yaml synced with new keys
+    age1pq126rs28hv...
+    age1pq1r4cnjq3y...
+--- age17x7pmj659vzhe7jj9whlmstgxpyckkt7p4szqrsg28qaczje7pvsrtjjv0
+--- age177t5qeflpt9ynemqew687z3knlf4k38tlskrrdh28guv3ds0yu9q6x8gh4
+2026/12/03 14:33:03 File $WORK/repo/secrets/app.yaml synced with new keys
 commit: PQ only
 SOPS files under repo: 3
 
 file              verdict   lastmodified          wrapped to
-secrets/app.env   PQ-ONLY   2026-12-03T12:29:06Z  2x mlkem768x25519
-secrets/app.json  PQ-ONLY   2026-12-03T12:29:06Z  2x mlkem768x25519
-secrets/app.yaml  PQ-ONLY   2026-12-03T12:29:06Z  2x mlkem768x25519
+secrets/app.env   PQ-ONLY   2026-12-03T12:33:02Z  2x mlkem768x25519
+secrets/app.json  PQ-ONLY   2026-12-03T12:33:02Z  2x mlkem768x25519
+secrets/app.yaml  PQ-ONLY   2026-12-03T12:33:02Z  2x mlkem768x25519
 
 files by verdict: PQ-ONLY 3
 .sops.yaml: recipients by kind: pq 2
@@ -99,22 +99,22 @@ secrets/app.yaml  PQ-ONLY          4        3        3
 7 historical file versions have a data key wrapped to a non-PQ key.
 
 data key of secrets/app.yaml, short sha256:
-  unwrapped from the X25519 stanza at HEAD~1 with ci-x25519: e0e14741b61e
-  unwrapped from the PQ stanza at HEAD with ci-pq:           e0e14741b61e
+  unwrapped from the X25519 stanza at HEAD~1 with ci-x25519: a808b0e1ab07
+  unwrapped from the PQ stanza at HEAD with ci-pq:           a808b0e1ab07
   same data key: updatekeys re-wrapped it, it did not replace it
 old X25519 key decrypts HEAD directly: no
 
 === 4. sops rotate: new data key, values re-encrypted
 commit: rotated
  3 files changed, 107 insertions(+), 107 deletions(-)
-data key of secrets/app.yaml at HEAD, short sha256: 326436e19443
+data key of secrets/app.yaml at HEAD, short sha256: 060262e55644
   new data key: nothing in history unwraps it
 SOPS files under repo: 3
 
 file              verdict   lastmodified          wrapped to
-secrets/app.env   PQ-ONLY   2026-12-03T12:29:08Z  2x mlkem768x25519
-secrets/app.json  PQ-ONLY   2026-12-03T12:29:08Z  2x mlkem768x25519
-secrets/app.yaml  PQ-ONLY   2026-12-03T12:29:08Z  2x mlkem768x25519
+secrets/app.env   PQ-ONLY   2026-12-03T12:33:04Z  2x mlkem768x25519
+secrets/app.json  PQ-ONLY   2026-12-03T12:33:04Z  2x mlkem768x25519
+secrets/app.yaml  PQ-ONLY   2026-12-03T12:33:04Z  2x mlkem768x25519
 
 files by verdict: PQ-ONLY 3
 .sops.yaml: recipients by kind: pq 2
@@ -137,9 +137,9 @@ ci-x25519 decrypts secrets/app.env again
 ci-x25519 decrypts secrets/app.json again
 ci-x25519 decrypts secrets/app.yaml again
 file              verdict   lastmodified          wrapped to
-secrets/app.env   MIXED     2026-12-03T12:29:06Z  2x X25519, 2x mlkem768x25519
-secrets/app.json  MIXED     2026-12-03T12:29:06Z  2x X25519, 2x mlkem768x25519
-secrets/app.yaml  MIXED     2026-12-03T12:29:06Z  2x X25519, 2x mlkem768x25519
+secrets/app.env   MIXED     2026-12-03T12:33:02Z  2x X25519, 2x mlkem768x25519
+secrets/app.json  MIXED     2026-12-03T12:33:02Z  2x X25519, 2x mlkem768x25519
+secrets/app.yaml  MIXED     2026-12-03T12:33:02Z  2x X25519, 2x mlkem768x25519
 
 === 6b. roll forward: revert the reverts
 re-applied
@@ -147,16 +147,16 @@ ci-pq decrypts secrets/app.env
 ci-pq decrypts secrets/app.json
 ci-pq decrypts secrets/app.yaml
 file              verdict   lastmodified          wrapped to
-secrets/app.env   PQ-ONLY   2026-12-03T12:29:08Z  2x mlkem768x25519
-secrets/app.json  PQ-ONLY   2026-12-03T12:29:08Z  2x mlkem768x25519
-secrets/app.yaml  PQ-ONLY   2026-12-03T12:29:08Z  2x mlkem768x25519
+secrets/app.env   PQ-ONLY   2026-12-03T12:33:04Z  2x mlkem768x25519
+secrets/app.json  PQ-ONLY   2026-12-03T12:33:04Z  2x mlkem768x25519
+secrets/app.yaml  PQ-ONLY   2026-12-03T12:33:04Z  2x mlkem768x25519
 
-f0fc398 Revert "Revert "rotate data keys""
-b825103 Revert "Revert "drop X25519 recipients""
-68ad3ef Revert "drop X25519 recipients"
-c218108 Revert "rotate data keys"
-66cda8a rotate data keys
-35075d4 drop X25519 recipients
-c4a22e8 add post-quantum recipients
-52fd1d3 rotate session secret
-6c8497a secrets, wrapped to X25519
+82f1e2f Revert "Revert "rotate data keys""
+74086c9 Revert "Revert "drop X25519 recipients""
+af73d4b Revert "drop X25519 recipients"
+3f10212 Revert "rotate data keys"
+7d5c499 rotate data keys
+e52afbf drop X25519 recipients
+db3e4f3 add post-quantum recipients
+e95dcd3 rotate session secret
+ab3d685 secrets, wrapped to X25519

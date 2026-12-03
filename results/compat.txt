@@ -1,4 +1,4 @@
-# compat run 2026-12-03T12:31:50Z on aarch64
+# compat run 2026-12-03T12:32:59Z on aarch64
 # scripts sha256: 9600ce42f3e46aa2
 # age-1.3.1: v1.3.1
 # age-1.4.0: v1.4.0
@@ -24,7 +24,7 @@ age: warning: the encrypted file could be decrypted by a future quantum computer
 expected rc=1, got rc=1 [ok]
 age: error: refusing to encrypt to recipients that are not post-quantum
 age: hint: the following recipient is not post-quantum, and relies only on Elliptic Curve Cryptography
-age: hint:     age1s0sj0vcf...
+age: hint:     age1mc35zzrm...
 age: hint: see https://age-encryption.org/pq-warning for further guidance
 age: hint: force anyway with AGE_PQC_REQUIRED=ALLOW_INSECURE
 age: report unexpected or unhelpful errors at https://filippo.io/age/report
@@ -63,9 +63,9 @@ expected rc=0, got rc=0 [ok]
 SOPS files under compat: 3
 
 file             verdict   lastmodified          wrapped to
-mixed.sops.yaml  MIXED     2026-12-03T12:31:51Z  1x X25519, 1x mlkem768x25519
-pq.sops.yaml     PQ-ONLY   2026-12-03T12:31:51Z  1x mlkem768x25519
-x.sops.yaml      CLASSIC   2026-12-03T12:31:51Z  1x X25519
+mixed.sops.yaml  MIXED     2026-12-03T12:33:00Z  1x X25519, 1x mlkem768x25519
+pq.sops.yaml     PQ-ONLY   2026-12-03T12:33:00Z  1x mlkem768x25519
+x.sops.yaml      CLASSIC   2026-12-03T12:33:00Z  1x X25519
 
 files by verdict: CLASSIC 1, MIXED 1, PQ-ONLY 1
 
@@ -78,7 +78,7 @@ expected rc=0, got rc=0 [ok]
 SOPS files under rm: 1
 
 file    verdict   lastmodified          wrapped to
-m.yaml  PQ-ONLY   2026-12-03T12:31:52Z  1x mlkem768x25519
+m.yaml  PQ-ONLY   2026-12-03T12:33:01Z  1x mlkem768x25519
 
 files by verdict: PQ-ONLY 1
 
@@ -100,14 +100,14 @@ expected rc=0, got rc=0 [ok]
 
 ## sops 3.11.0 cannot encrypt to a PQ recipient (no plugin)
 expected rc=nonzero, got rc=1 [ok]
-Could not generate data key: [failed to encrypt new data key with master key "age1pq1uvde8lyt...": failed to create writer for encrypting sops data key with age: failed to wrap key for recipient #0: pq plugin: couldn't start plugin: exec: "age-plugin-pq": executable file not found in $PATH]
+Could not generate data key: [failed to encrypt new data key with master key "age1pq1ywsz6crk...": failed to create writer for encrypting sops data key with age: failed to wrap key for recipient #0: pq plugin: couldn't start plugin: exec: "age-plugin-pq": executable file not found in $PATH]
 
 ## sops 3.11.0 cannot decrypt a PQ file with the native identity
 expected rc=nonzero, got rc=128 [ok]
 Failed to get the data key required to decrypt the SOPS file.
 
 Group 0: FAILED
-  age1pq1uvde8lyt...: FAILED
+  age1pq1ywsz6crk...: FAILED
     - | failed to load age identities. Errors while loading age
       | identities: failed to parse 'SOPS_AGE_KEY_FILE' age
       | identities: unknown identity type. Did not find keys in
@@ -129,14 +129,14 @@ changed
 
 ## sops 3.11.0 rotates the data key of the mixed file
 expected rc=nonzero, got rc=1 [ok]
-Could not generate data key: [failed to encrypt new data key with master key "age1pq1uvde8lyt...": failed to create writer for encrypting sops data key with age: failed to wrap key for recipient #0: pq plugin: couldn't start plugin: exec: "age-plugin-pq": executable file not found in $PATH]
+Could not generate data key: [failed to encrypt new data key with master key "age1pq1ywsz6crk...": failed to create writer for encrypting sops data key with age: failed to wrap key for recipient #0: pq plugin: couldn't start plugin: exec: "age-plugin-pq": executable file not found in $PATH]
 
 ## sops 3.11.0 fails on an X25519 file once the key file also holds a PQ identity
 expected rc=nonzero, got rc=128 [ok]
 Failed to get the data key required to decrypt the SOPS file.
 
 Group 0: FAILED
-  age1s0sj0vcf...: FAILED
+  age1mc35zzrm...: FAILED
     - | failed to load age identities. Errors while loading age
       | identities: failed to parse 'SOPS_AGE_KEY_FILE' age
       | identities: unknown identity type. Did not find keys in
